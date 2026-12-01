@@ -12,5 +12,5 @@
 
 [Module 5 : AI Agents and Tool Calling ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_5.html)
 
-[Module 6 : Module 6 ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_6.html)
+[Module 6 : RAG & Vector Databases ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_6.html)
 
