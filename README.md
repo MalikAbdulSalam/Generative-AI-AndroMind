@@ -1,6 +1,6 @@
 # Generative-AI-AndroMind
 
-[Lecture 1 : Module 1 ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_1.html)
+[Lecture 1 :  Introduction to Generative AI ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_1.html)
 
 [Lecture 2 : Module 2 ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_2.html)
 
