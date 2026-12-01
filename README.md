@@ -10,7 +10,7 @@
 [Module 4 : AI APIs and Application Development ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_4.html)
 
 
-[Module 5 : Module 5 ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_5.html)
+[Module 5 : AI Agents and Tool Calling ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_5.html)
 
 [Module 6 : Module 6 ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_6.html)
 
