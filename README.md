@@ -2,7 +2,7 @@
 
 [Lecture 1 :  Introduction to Generative AI ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_1.html)
 
-[Lecture 2 : Module 2 ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_2.html)
+[Lecture 2 :  Large Language Models (LLMs) ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_2.html)
 
 [Lecture 3 : Module 3 ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_3.html)
 
