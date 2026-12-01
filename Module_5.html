@@ -1,0 +1,1432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AndroMind | Generative AI - Module 5: AI Agents and Tool Calling</title>
+<style>
+:root{
+  --red:#e53935;
+  --dark:#171717;
+  --light:#f5f6f8;
+  --white:#fff;
+  --border:#e3e3e3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+  background:var(--light);
+  color:var(--dark);
+}
+header{
+  background:linear-gradient(120deg,#171717,#383838);
+  color:white;
+  text-align:center;
+  padding:45px 20px;
+  border-bottom:5px solid var(--red);
+}
+header h1{font-size:34px;margin:8px 0}
+header h2{color:white;border:0}
+.brand{color:var(--red);font-weight:bold;letter-spacing:2px}
+nav{
+  background:#222;
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:13px;
+  padding:12px;
+}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:#ff7777}
+.container{max-width:1050px;margin:auto;padding:20px}
+section{
+  background:white;
+  padding:25px;
+  margin:20px 0;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+h2{color:var(--red);border-bottom:2px solid #eee;padding-bottom:8px}
+h3{margin-top:25px}
+.tag{
+  display:inline-block;
+  background:#ffe8e8;
+  color:#b71c1c;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+.card{
+  background:#fafafa;
+  border:1px solid var(--border);
+  border-left:4px solid var(--red);
+  border-radius:8px;
+  padding:16px;
+}
+pre,.code{
+  background:#202124;
+  color:#f5f5f5;
+  padding:16px;
+  border-radius:8px;
+  overflow-x:auto;
+  white-space:pre-wrap;
+}
+.note{
+  background:#edf5ff;
+  border-left:4px solid #2878c8;
+  padding:14px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff4e5;
+  border-left:4px solid #ed9b19;
+  padding:14px;
+  margin:15px 0;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #ddd;padding:11px;text-align:left}
+th{background:#222;color:white}
+button{
+  background:var(--red);
+  color:white;
+  padding:11px 18px;
+  border:0;
+  border-radius:6px;
+  cursor:pointer;
+  margin:5px 0;
+}
+button:hover{background:#bd2926}
+input,textarea,select{
+  width:100%;
+  padding:11px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font:inherit;
+}
+.result{font-weight:bold;margin-top:15px}
+footer{
+  background:#171717;
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:30px;
+}
+footer strong{color:var(--red)}
+@media print{
+  nav{display:none}
+  body{background:white}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">ANDROMIND INSTITUTE</div>
+  <h1>Generative Artificial Intelligence</h1>
+  <h2>Module 5: AI Agents and Tool Calling</h2>
+  <p>From AI Chatbots to Intelligent Autonomous Workflows</p>
+  <p><strong>Learn Today. Build Tomorrow.</strong></p>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#agents">AI Agents</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#tools">Tools</a>
+  <a href="#function">Function Calling</a>
+  <a href="#python">Python</a>
+  <a href="#memory">Memory</a>
+  <a href="#frameworks">Frameworks</a>
+  <a href="#n8n">n8n</a>
+  <a href="#security">Security</a>
+  <a href="#project">Project</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="container">
+
+<section id="overview">
+<span class="tag">MODULE 05</span>
+<h2>1. Module Overview</h2>
+
+<p>
+In previous modules, students learned how to communicate with LLMs,
+write effective prompts and connect Python applications to AI APIs.
+Now we will learn how to make AI models interact with external tools
+and perform useful tasks.
+</p>
+
+<p>
+An AI agent is a software system that uses an AI model to interpret a
+task, decide what action may be needed, use available tools and process
+the results.
+</p>
+
+<div class="grid">
+<div class="card"><strong>Duration</strong><br>15 Hours</div>
+<div class="card"><strong>Sessions</strong><br>6 Sessions</div>
+<div class="card"><strong>Level</strong><br>Intermediate</div>
+<div class="card"><strong>Technology</strong><br>Python, APIs, n8n</div>
+</div>
+
+<h3>Learning Objectives</h3>
+<ul>
+<li>Understand AI agents and their applications.</li>
+<li>Differentiate chatbots, LLMs and AI agents.</li>
+<li>Understand agent architecture and execution loops.</li>
+<li>Learn tool calling and function calling.</li>
+<li>Connect AI models to external APIs.</li>
+<li>Build Python tools for AI agents.</li>
+<li>Understand agent memory and conversation context.</li>
+<li>Explore agent frameworks and orchestration.</li>
+<li>Build AI-powered automation workflows using n8n.</li>
+<li>Understand agent security and human approval.</li>
+</ul>
+</section>
+
+<section id="agents">
+<h2>2. What is an AI Agent?</h2>
+
+<p>
+An AI agent is a system that uses an AI model to understand goals,
+choose from available actions, interact with tools and work toward
+completing a task.
+</p>
+
+<h3>Simple Example</h3>
+<p>Imagine a user asks:</p>
+<pre>
+"What is the weather in Islamabad today?"
+</pre>
+
+<p>A basic chatbot might respond using its existing knowledge.</p>
+
+<p>An AI agent can:</p>
+<ol>
+<li>Understand that current weather information is needed.</li>
+<li>Select a weather tool.</li>
+<li>Call a weather API for Islamabad.</li>
+<li>Receive the current weather data.</li>
+<li>Generate a natural-language response.</li>
+</ol>
+
+<h3>Chatbot vs LLM vs AI Agent</h3>
+<table>
+<tr><th>Concept</th><th>Description</th><th>Example</th></tr>
+<tr><td>LLM</td><td>AI model that understands and generates language.</td><td>GPT, Gemini, Claude</td></tr>
+<tr><td>Chatbot</td><td>Application that communicates with users.</td><td>Customer support bot</td></tr>
+<tr><td>AI Agent</td><td>System that can select and use tools to accomplish tasks.</td><td>AI assistant that checks inventory and drafts an order</td></tr>
+</table>
+
+<div class="note">
+An LLM can be used inside an AI agent, but an LLM alone is not automatically
+an agent. An agent requires additional orchestration, tools and execution logic.
+</div>
+
+<h3>Real-World Applications</h3>
+<div class="grid">
+<div class="card"><strong>Customer Support Agent</strong><p>Classifies questions and retrieves customer information.</p></div>
+<div class="card"><strong>Research Agent</strong><p>Searches sources and summarizes findings.</p></div>
+<div class="card"><strong>Sales Agent</strong><p>Checks products and prepares quotations.</p></div>
+<div class="card"><strong>Email Agent</strong><p>Reads emails and drafts replies.</p></div>
+<div class="card"><strong>Data Analysis Agent</strong><p>Uses Python to analyze datasets.</p></div>
+<div class="card"><strong>Robotics Agent</strong><p>Interprets tasks and requests approved robot actions.</p></div>
+</div>
+</section>
+
+<section id="architecture">
+<h2>3. AI Agent Architecture</h2>
+
+<p>A typical tool-using agent contains several important components.</p>
+
+<div class="grid">
+<div class="card">
+<strong>1. User Input</strong>
+<p>The goal or instruction provided by the user.</p>
+</div>
+<div class="card">
+<strong>2. AI Model</strong>
+<p>Interprets the request and selects an appropriate action.</p>
+</div>
+<div class="card">
+<strong>3. Tools</strong>
+<p>External functions, APIs, databases or services.</p>
+</div>
+<div class="card">
+<strong>4. Memory</strong>
+<p>Stores useful conversation or task information.</p>
+</div>
+<div class="card">
+<strong>5. Orchestrator</strong>
+<p>Coordinates model calls and tool execution.</p>
+</div>
+<div class="card">
+<strong>6. Output</strong>
+<p>Returns the result or reports the task status.</p>
+</div>
+</div>
+
+<h3>Agent Execution Flow</h3>
+<pre>
+        USER REQUEST
+              |
+              v
+        AI MODEL
+              |
+              v
+      DECIDE WHAT TO DO
+              |
+       +------+------+
+       |             |
+       v             v
+   ANSWER USER    CALL A TOOL
+                     |
+                     v
+                TOOL EXECUTES
+                     |
+                     v
+                TOOL RESULT
+                     |
+                     v
+                  AI MODEL
+                     |
+                     v
+              FINAL RESPONSE
+</pre>
+
+<h3>The Agent Loop</h3>
+<p>
+An agent may repeat a cycle of reasoning, action and observation until
+it completes the task, reaches a limit or requires human intervention.
+</p>
+
+<pre>
+1. Receive task
+2. Interpret task
+3. Select action
+4. Execute approved tool
+5. Observe result
+6. Decide next step
+7. Return result or continue
+</pre>
+
+<div class="warning">
+Agents should have maximum iteration limits, timeouts and clear stopping
+conditions. They should not be allowed to execute unlimited loops.
+</div>
+</section>
+
+<section>
+<h2>4. What are Tools in AI Agents?</h2>
+
+<p>
+A tool is an external function, service or capability that an AI agent
+can use to perform an operation that is not handled by language
+generation alone.
+</p>
+
+<h3>Common AI Agent Tools</h3>
+<table>
+<tr><th>Tool</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>Web Search</td><td>Find current information</td><td>Search the web</td></tr>
+<tr><td>Calculator</td><td>Perform calculations</td><td>Calculate invoice total</td></tr>
+<tr><td>Weather API</td><td>Retrieve weather data</td><td>Check Islamabad weather</td></tr>
+<tr><td>Database</td><td>Retrieve or update records</td><td>Find customer account</td></tr>
+<tr><td>Email</td><td>Prepare or send messages</td><td>Draft customer reply</td></tr>
+<tr><td>File Reader</td><td>Read supported documents</td><td>Extract invoice details</td></tr>
+<tr><td>Python</td><td>Run permitted computations</td><td>Analyze CSV data</td></tr>
+<tr><td>CRM</td><td>Manage customer information</td><td>Create a sales lead</td></tr>
+<tr><td>Calendar</td><td>Manage schedules</td><td>Find meeting availability</td></tr>
+</table>
+
+<h3>Tool Example: Calculator</h3>
+<pre>
+def calculate_total(price, quantity):
+    return price * quantity
+
+result = calculate_total(500, 10)
+
+print(result)
+</pre>
+
+<p>
+An AI agent can select this function when a user asks for a product total.
+</p>
+
+<h3>Tool Example: Weather Lookup</h3>
+<pre>
+def get_weather(city):
+    # In a real application, call a weather API here.
+    # Return actual data received from that API.
+    return {
+        "city": city,
+        "temperature": 28,
+        "condition": "Sunny",
+        "source": "Demonstration data"
+    }
+
+print(get_weather("Islamabad"))
+</pre>
+
+<div class="note">
+The weather values above are demonstration data, not live weather.
+A real implementation must call a weather provider.
+</div>
+</section>
+
+<section id="function">
+<h2>5. What is Function Calling?</h2>
+
+<p>
+Function calling allows an AI model to request that an application execute
+a predefined function with specific arguments.
+</p>
+
+<p>
+The model usually does not execute the function itself. It identifies
+the function and supplies arguments. The application validates and
+executes the function, then sends the result back to the model.
+</p>
+
+<h3>Example Scenario</h3>
+<pre>
+User:
+"What is the total price for 5 laptops costing Rs. 120,000 each?"
+
+AI model:
+Selects calculate_total()
+
+Arguments:
+{
+    "price": 120000,
+    "quantity": 5
+}
+
+Application:
+Executes the function.
+
+Result:
+600000
+
+AI:
+"The total price is Rs. 600,000."
+</pre>
+
+<h3>Function Calling Workflow</h3>
+<pre>
+USER MESSAGE
+     |
+     v
+AI MODEL RECEIVES TOOL DEFINITIONS
+     |
+     v
+MODEL REQUESTS FUNCTION CALL
+     |
+     v
+APPLICATION VALIDATES ARGUMENTS
+     |
+     v
+APPLICATION EXECUTES FUNCTION
+     |
+     v
+FUNCTION RESULT SENT TO MODEL
+     |
+     v
+MODEL GENERATES FINAL ANSWER
+</pre>
+
+<h3>Important Components</h3>
+<ul>
+<li>Function name: Identifies the function.</li>
+<li>Description: Explains what the function does.</li>
+<li>Parameters: Defines the required inputs.</li>
+<li>Argument values: Values selected by the model.</li>
+<li>Function execution: Actual code running in the application.</li>
+<li>Tool result: Output returned to the model.</li>
+</ul>
+</section>
+
+<section id="python">
+<h2>6. Building a Tool-Using AI Agent with Python</h2>
+
+<h3>Step 1: Install the Libraries</h3>
+<pre>
+pip install openai python-dotenv
+</pre>
+
+<h3>Step 2: Configure the API Key</h3>
+<p>Create a <strong>.env</strong> file:</p>
+<pre>
+OPENAI_API_KEY=your_api_key_here
+</pre>
+
+<h3>Step 3: Create Python Tools</h3>
+<pre>
+def calculate_total(price, quantity):
+    return price * quantity
+
+def calculate_discount(price, discount_percent):
+    discount = price * discount_percent / 100
+
+    return {
+        "original_price": price,
+        "discount": discount,
+        "final_price": price - discount
+    }
+
+def get_student_result(marks):
+    if marks >= 80:
+        grade = "A"
+    elif marks >= 70:
+        grade = "B"
+    elif marks >= 60:
+        grade = "C"
+    elif marks >= 50:
+        grade = "D"
+    else:
+        grade = "Fail"
+
+    return {
+        "marks": marks,
+        "grade": grade
+    }
+</pre>
+
+<h3>Step 4: Define the Tool Schemas</h3>
+<pre>
+tools = [
+    {
+        "type": "function",
+        "name": "calculate_total",
+        "description": "Calculate the total price.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "price": {
+                    "type": "number"
+                },
+                "quantity": {
+                    "type": "integer"
+                }
+            },
+            "required": ["price", "quantity"],
+            "additionalProperties": False
+        },
+        "strict": True
+    }
+]
+</pre>
+
+<h3>Step 5: Connect the AI Model to the Tool</h3>
+<pre>
+import os
+import json
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+
+client = OpenAI(
+    api_key=os.getenv("OPENAI_API_KEY")
+)
+
+def calculate_total(price, quantity):
+    if price < 0 or quantity < 0:
+        raise ValueError("Values cannot be negative")
+
+    return price * quantity
+
+tools = [
+    {
+        "type": "function",
+        "name": "calculate_total",
+        "description": "Calculate total price using price and quantity.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "price": {"type": "number"},
+                "quantity": {"type": "integer"}
+            },
+            "required": ["price", "quantity"],
+            "additionalProperties": False
+        },
+        "strict": True
+    }
+]
+
+functions = {
+    "calculate_total": calculate_total
+}
+
+user_message = (
+    "Calculate the total price for 5 products "
+    "costing 1200 each."
+)
+
+response = client.responses.create(
+    model="gpt-4.1-mini",
+    input=user_message,
+    tools=tools
+)
+
+for item in response.output:
+
+    if item.type == "function_call":
+
+        function_name = item.name
+        arguments = json.loads(item.arguments)
+
+        if function_name not in functions:
+            raise ValueError("Unknown tool requested")
+
+        result = functions[function_name](**arguments)
+
+        tool_output = {
+            "type": "function_call_output",
+            "call_id": item.call_id,
+            "output": json.dumps({"result": result})
+        }
+
+        final_response = client.responses.create(
+            model="gpt-4.1-mini",
+            previous_response_id=response.id,
+            input=[tool_output],
+            tools=tools
+        )
+
+        print(final_response.output_text)
+</pre>
+
+<div class="warning">
+This is a teaching example for a single function call. Production agents
+must handle multiple tool calls, tool errors, argument validation,
+authorization, response chaining and execution limits. The application
+must never execute arbitrary function names supplied by a model.
+</div>
+
+<div class="note">
+The example uses the OpenAI Responses API function-tool format.
+SDK versions and supported model capabilities may change. Refer to the
+provider's current documentation when implementing projects.
+</div>
+</section>
+
+<section>
+<h2>7. Multiple Tools in One AI Agent</h2>
+
+<p>
+An agent can have access to multiple functions and select the appropriate
+tool based on the user's request.
+</p>
+
+<h3>Example Business Agent</h3>
+<pre>
+def calculate_total(price, quantity):
+    return price * quantity
+
+def check_stock(product):
+    inventory = {
+        "laptop": 10,
+        "mouse": 50,
+        "keyboard": 25
+    }
+
+    return inventory.get(product.lower(), 0)
+
+def create_invoice(customer, amount):
+    return {
+        "customer": customer,
+        "amount": amount,
+        "status": "Draft"
+    }
+</pre>
+
+<h3>Example User Requests</h3>
+<table>
+<tr><th>User Request</th><th>Selected Tool</th></tr>
+<tr><td>How many laptops are available?</td><td>check_stock</td></tr>
+<tr><td>Calculate the price of 5 products.</td><td>calculate_total</td></tr>
+<tr><td>Prepare an invoice for Ali.</td><td>create_invoice</td></tr>
+</table>
+
+<p>
+The model selects a tool, but the application must enforce the rules
+for executing it.
+</p>
+</section>
+
+<section id="memory">
+<h2>8. Memory in AI Agents</h2>
+
+<p>
+Memory helps an agent use relevant information from earlier interactions
+or previous tasks.
+</p>
+
+<h3>Types of Memory</h3>
+<div class="grid">
+<div class="card">
+<strong>Conversation Memory</strong>
+<p>Maintains recent messages in a conversation.</p>
+</div>
+<div class="card">
+<strong>Persistent Memory</strong>
+<p>Stores selected information for future sessions.</p>
+</div>
+<div class="card">
+<strong>External Memory</strong>
+<p>Uses databases or other storage systems.</p>
+</div>
+<div class="card">
+<strong>Vector Memory</strong>
+<p>Uses embeddings and similarity search to retrieve relevant information.</p>
+</div>
+</div>
+
+<h3>Simple Conversation Memory in Python</h3>
+<pre>
+conversation = []
+
+conversation.append({
+    "role": "user",
+    "content": "My name is Ali."
+})
+
+conversation.append({
+    "role": "assistant",
+    "content": "Nice to meet you, Ali."
+})
+
+conversation.append({
+    "role": "user",
+    "content": "What is my name?"
+})
+
+for message in conversation:
+    print(message["role"], message["content"])
+</pre>
+
+<h3>Why is Memory Useful?</h3>
+<ul>
+<li>Personalized assistance.</li>
+<li>Multi-step workflows.</li>
+<li>Customer support history.</li>
+<li>Research and knowledge retrieval.</li>
+<li>Long-running business processes.</li>
+</ul>
+
+<div class="warning">
+Memory should be designed with privacy, access controls, retention
+policies and data minimization. Do not store sensitive information
+without an appropriate reason and authorization.
+</div>
+</section>
+
+<section>
+<h2>9. Single-Agent vs Multi-Agent Systems</h2>
+
+<h3>Single-Agent System</h3>
+<p>
+One agent handles a task using its available tools.
+</p>
+<pre>
+User
+ |
+ v
+AI Agent
+ |
+ +-- Search Tool
+ +-- Calculator
+ +-- Database
+ |
+ v
+Final Response
+</pre>
+
+<h3>Multi-Agent System</h3>
+<p>
+Multiple specialized agents collaborate through an orchestration process.
+</p>
+<pre>
+               USER
+                 |
+                 v
+          COORDINATOR AGENT
+                 |
+       +---------+---------+
+       |         |         |
+       v         v         v
+   RESEARCH   CODING    ANALYSIS
+    AGENT     AGENT      AGENT
+       |         |         |
+       +---------+---------+
+                 |
+                 v
+          FINAL RESPONSE
+</pre>
+
+<h3>Example: Business Research System</h3>
+<ul>
+<li>Research Agent: Collects information.</li>
+<li>Analysis Agent: Evaluates collected information.</li>
+<li>Report Agent: Prepares a structured report.</li>
+<li>Coordinator: Assigns tasks and combines outputs.</li>
+</ul>
+
+<table>
+<tr><th>Single Agent</th><th>Multi-Agent</th></tr>
+<tr><td>Simpler to develop</td><td>More complex to develop</td></tr>
+<tr><td>One main agent workflow</td><td>Multiple specialized workflows</td></tr>
+<tr><td>Often easier to debug</td><td>Requires coordination and tracing</td></tr>
+<tr><td>Good for focused tasks</td><td>Useful for suitably decomposed complex tasks</td></tr>
+</table>
+
+<div class="note">
+Multi-agent systems are not automatically better. Start with a single
+agent and introduce multiple agents only when the task benefits from
+specialized roles or independent workflows.
+</div>
+</section>
+
+<section id="frameworks">
+<h2>10. AI Agent Frameworks and Libraries</h2>
+
+<p>
+Agent frameworks provide tools to build, coordinate and manage AI agents.
+</p>
+
+<div class="grid">
+<div class="card">
+<strong>LangChain</strong>
+<p>Tools for building LLM applications and tool-using agents.</p>
+<a href="https://python.langchain.com/" target="_blank">Documentation</a>
+</div>
+<div class="card">
+<strong>LangGraph</strong>
+<p>Build stateful, controllable agent workflows and graphs.</p>
+<a href="https://docs.langchain.com/oss/python/langgraph/overview" target="_blank">Documentation</a>
+</div>
+<div class="card">
+<strong>OpenAI Agents SDK</strong>
+<p>Build agent workflows with tools, handoffs and tracing.</p>
+<a href="https://openai.github.io/openai-agents-python/" target="_blank">Documentation</a>
+</div>
+<div class="card">
+<strong>CrewAI</strong>
+<p>Coordinate agents with specialized roles and tasks.</p>
+<a href="https://docs.crewai.com/" target="_blank">Documentation</a>
+</div>
+<div class="card">
+<strong>Microsoft AutoGen</strong>
+<p>Framework for building multi-agent applications.</p>
+<a href="https://microsoft.github.io/autogen/" target="_blank">Documentation</a>
+</div>
+<div class="card">
+<strong>n8n</strong>
+<p>Visual automation platform with AI and tool integrations.</p>
+<a href="https://docs.n8n.io/" target="_blank">Documentation</a>
+</div>
+</div>
+
+<h3>When Should You Use a Framework?</h3>
+<ul>
+<li>When an application has multiple tools.</li>
+<li>When workflows require state management.</li>
+<li>When agents need to coordinate.</li>
+<li>When tracing and monitoring are important.</li>
+<li>When you need reusable orchestration components.</li>
+</ul>
+</section>
+
+<section id="n8n">
+<h2>11. Building AI Agent Workflows with n8n</h2>
+
+<p>
+n8n is a workflow automation platform that connects applications,
+APIs, databases and AI models.
+</p>
+
+<p>
+Students can use n8n to build visual AI automation workflows without
+writing every integration from scratch.
+</p>
+
+<h3>Important n8n Components</h3>
+<table>
+<tr><th>Component</th><th>Purpose</th></tr>
+<tr><td>Trigger</td><td>Starts a workflow.</td></tr>
+<tr><td>AI Agent Node</td><td>Coordinates AI reasoning and available tools.</td></tr>
+<tr><td>Chat Model</td><td>Provides the language model.</td></tr>
+<tr><td>Tool Nodes</td><td>Give the agent access to external capabilities.</td></tr>
+<tr><td>Memory</td><td>Maintains conversation context when configured.</td></tr>
+<tr><td>HTTP Request</td><td>Connects to external APIs.</td></tr>
+<tr><td>Database Nodes</td><td>Read or write supported data sources.</td></tr>
+</table>
+
+<h3>Example Workflow: AI Customer Support</h3>
+<pre>
+       CHAT TRIGGER
+             |
+             v
+          AI AGENT
+             |
+       +-----+------+
+       |            |
+       v            v
+   FAQ SEARCH   ORDER LOOKUP
+       |            |
+       +------+-----+
+              |
+              v
+       GENERATE RESPONSE
+              |
+              v
+         SEND TO USER
+</pre>
+
+<h3>Example Workflow: Email Assistant</h3>
+<pre>
+        EMAIL TRIGGER
+              |
+              v
+        READ EMAIL
+              |
+              v
+          AI AGENT
+              |
+       +------+------+
+       |             |
+       v             v
+  CLASSIFY EMAIL  DRAFT REPLY
+       |             |
+       +------+------+
+              |
+              v
+       HUMAN APPROVAL
+              |
+              v
+        SEND EMAIL
+</pre>
+
+<h3>Practical n8n Exercise</h3>
+<ol>
+<li>Open your n8n installation.</li>
+<li>Create a new workflow.</li>
+<li>Add a chat trigger.</li>
+<li>Add an AI Agent node.</li>
+<li>Connect a supported chat model.</li>
+<li>Add a calculator or another suitable tool.</li>
+<li>Configure the agent instructions.</li>
+<li>Test the workflow with different questions.</li>
+</ol>
+
+<div class="warning">
+A connected tool may perform real actions. Test with sample data first.
+Use limited permissions and human approval for sending emails, changing
+records, payments, deleting files or other sensitive actions.
+</div>
+
+<h3>Example Agent Instructions</h3>
+<pre>
+You are a business support agent.
+
+Your responsibilities:
+1. Understand customer questions.
+2. Use the FAQ tool when policy information is needed.
+3. Use the order lookup tool when order information is requested.
+4. Do not invent order status or delivery information.
+5. If information is unavailable, explain that clearly.
+6. Ask for human assistance when required.
+</pre>
+</section>
+
+<section>
+<h2>12. RAG and AI Agents</h2>
+
+<p>
+Retrieval-Augmented Generation (RAG) allows an AI application to retrieve
+relevant information from an external knowledge source before generating
+a response.
+</p>
+
+<h3>How RAG Works</h3>
+<pre>
+USER QUESTION
+      |
+      v
+RETRIEVE RELEVANT INFORMATION
+      |
+      v
+KNOWLEDGE BASE / VECTOR DATABASE
+      |
+      v
+ADD RETRIEVED CONTEXT TO PROMPT
+      |
+      v
+LLM GENERATES RESPONSE
+      |
+      v
+FINAL ANSWER
+</pre>
+
+<h3>RAG vs Tool Calling</h3>
+<table>
+<tr><th>RAG</th><th>Tool Calling</th></tr>
+<tr><td>Retrieves relevant information</td><td>Requests execution of a function</td></tr>
+<tr><td>Useful for knowledge questions</td><td>Useful for actions and external operations</td></tr>
+<tr><td>Can retrieve policy documents</td><td>Can check an order database</td></tr>
+<tr><td>Usually provides context for generation</td><td>Can return results from an executed tool</td></tr>
+</table>
+
+<p>
+An AI agent can use both RAG and tool calling in the same application.
+For example, it can retrieve a return policy and then look up a customer's
+order.
+</p>
+</section>
+
+<section id="security">
+<h2>13. AI Agent Security and Responsible Execution</h2>
+
+<p>
+An AI agent can access external tools and data. This makes security
+and permission management especially important.
+</p>
+
+<h3>Common Risks</h3>
+<ul>
+<li>Prompt injection through user input or external documents.</li>
+<li>Unauthorized access to databases.</li>
+<li>Unintended emails or transactions.</li>
+<li>Exposure of API keys and private data.</li>
+<li>Incorrect tool arguments.</li>
+<li>Repeated or uncontrolled tool execution.</li>
+</ul>
+
+<h3>Security Best Practices</h3>
+<ol>
+<li>Give each tool only the permissions it needs.</li>
+<li>Validate arguments before executing a function.</li>
+<li>Require approval for sensitive operations.</li>
+<li>Set timeouts and maximum execution limits.</li>
+<li>Keep credentials in secure secret storage.</li>
+<li>Log tool activity without exposing secrets.</li>
+<li>Validate external data before using it.</li>
+<li>Provide a safe way to stop or cancel execution.</li>
+</ol>
+
+<h3>Human-in-the-Loop</h3>
+<p>
+Human-in-the-loop means that a person reviews or approves certain actions
+before the system performs them.
+</p>
+
+<pre>
+AI AGENT PREPARES ACTION
+          |
+          v
+    HUMAN REVIEW
+          |
+      +---+---+
+      |       |
+      v       v
+   APPROVE   REJECT
+      |       |
+      v       v
+  EXECUTE   CANCEL
+</pre>
+
+<div class="note">
+For a real business application, never rely on prompt instructions alone
+to enforce permissions. Use application-level authorization and validation.
+</div>
+</section>
+
+<section>
+<h2>14. Practical Lab: Build a Business Assistant</h2>
+
+<p>
+In this lab, students will design an agent that can answer basic business
+questions and use tools to calculate product prices.
+</p>
+
+<h3>Required Tools</h3>
+<pre>
+def get_product_price(product):
+    prices = {
+        "laptop": 120000,
+        "mouse": 1500,
+        "keyboard": 3000
+    }
+
+    return prices.get(product.lower())
+
+def calculate_total(price, quantity):
+    return price * quantity
+</pre>
+
+<h3>Student Tasks</h3>
+<ol>
+<li>Understand the business scenario.</li>
+<li>Write an agent system prompt.</li>
+<li>Define tool descriptions and parameters.</li>
+<li>Connect tools to the AI model.</li>
+<li>Test product price questions.</li>
+<li>Test total price calculations.</li>
+<li>Handle unavailable products.</li>
+<li>Record test results and errors.</li>
+</ol>
+</section>
+
+<section id="project">
+<h2>15. Industry Project: AI Business Automation Agent</h2>
+<span class="tag">Final Module Project</span>
+
+<h3>Project Scenario</h3>
+<p>
+A business receives customer questions about products, pricing and
+availability. It wants an AI agent that can retrieve inventory
+information, calculate prices and prepare customer responses.
+</p>
+
+<h3>Required Features</h3>
+<ul>
+<li>Accept customer requests.</li>
+<li>Understand the intent of each request.</li>
+<li>Check product information using a tool.</li>
+<li>Calculate product totals.</li>
+<li>Retrieve inventory records.</li>
+<li>Generate professional customer responses.</li>
+<li>Handle missing information.</li>
+<li>Record the actions performed.</li>
+<li>Require human approval before creating or confirming an order.</li>
+</ul>
+
+<h3>Suggested Agent Tools</h3>
+<table>
+<tr><th>Tool</th><th>Function</th></tr>
+<tr><td>Product Search</td><td>Find product information</td></tr>
+<tr><td>Stock Checker</td><td>Check available quantity</td></tr>
+<tr><td>Calculator</td><td>Calculate order total</td></tr>
+<tr><td>Customer Lookup</td><td>Retrieve authorized customer information</td></tr>
+<tr><td>Order Draft</td><td>Prepare an order for approval</td></tr>
+</table>
+
+<h3>Sample User Requests</h3>
+<pre>
+1. What is the price of a laptop?
+
+2. How many keyboards are available?
+
+3. Calculate the total price for 3 laptops.
+
+4. Prepare an order draft for 2 mice.
+
+5. Explain what happens if a product is unavailable.
+</pre>
+
+<h3>Suggested Architecture</h3>
+<pre>
+          CUSTOMER
+              |
+              v
+          AI AGENT
+              |
+      +-------+--------+
+      |       |        |
+      v       v        v
+   PRODUCT  STOCK   CALCULATOR
+   SEARCH   CHECKER    TOOL
+      |       |        |
+      +-------+--------+
+              |
+              v
+        ORDER DRAFT TOOL
+              |
+              v
+        HUMAN APPROVAL
+              |
+              v
+       FINAL ORDER PROCESS
+</pre>
+
+<h3>Required Deliverables</h3>
+<ul>
+<li>Python or n8n agent implementation.</li>
+<li>At least three working tools.</li>
+<li>Agent instructions and tool descriptions.</li>
+<li>At least 10 test cases.</li>
+<li>Tool execution logs.</li>
+<li>Error handling and validation.</li>
+<li>Project documentation.</li>
+</ul>
+
+<h3>Evaluation Criteria</h3>
+<table>
+<tr><th>Criteria</th><th>Marks</th></tr>
+<tr><td>Agent architecture</td><td>15</td></tr>
+<tr><td>Tool calling implementation</td><td>25</td></tr>
+<tr><td>Python or n8n integration</td><td>20</td></tr>
+<tr><td>Security and validation</td><td>15</td></tr>
+<tr><td>Testing and documentation</td><td>15</td></tr>
+<tr><td>Presentation</td><td>10</td></tr>
+<tr><th>Total</th><th>100</th></tr>
+</table>
+</section>
+
+<section id="quiz">
+<h2>16. Module 5 Knowledge Assessment</h2>
+<p>Select one answer for each question and submit your quiz.</p>
+<div id="quizQuestions"></div>
+<button onclick="checkQuiz()">Submit Quiz</button>
+<button onclick="resetQuiz()" style="background:#555">Reset Quiz</button>
+<div class="result" id="quizResult"></div>
+</section>
+
+<section>
+<h2>17. Six-Session Teaching Plan</h2>
+<table>
+<tr><th>Session</th><th>Topics</th><th>Duration</th></tr>
+<tr><td>1</td><td>Introduction to AI agents and agent architecture</td><td>2.5 Hours</td></tr>
+<tr><td>2</td><td>Tools, function calling and tool execution</td><td>2.5 Hours</td></tr>
+<tr><td>3</td><td>Building tool-using agents with Python</td><td>2.5 Hours</td></tr>
+<tr><td>4</td><td>Memory, RAG and multi-agent systems</td><td>2.5 Hours</td></tr>
+<tr><td>5</td><td>Agent frameworks, n8n and security</td><td>2.5 Hours</td></tr>
+<tr><td>6</td><td>Industry project, testing and assessment</td><td>2.5 Hours</td></tr>
+</table>
+<p><strong>Total Duration: 15 Hours</strong></p>
+</section>
+
+<section>
+<h2>18. Key Takeaways</h2>
+<ul>
+<li>AI agents use AI models to work toward defined goals.</li>
+<li>Tools allow agents to interact with external systems.</li>
+<li>Function calling connects model decisions to application functions.</li>
+<li>The application executes and validates tool calls.</li>
+<li>Memory provides relevant conversation or task context.</li>
+<li>RAG helps retrieve information from external knowledge sources.</li>
+<li>Multi-agent systems coordinate specialized agents.</li>
+<li>n8n provides visual workflow automation and AI integrations.</li>
+<li>Security, permissions and human approval are essential.</li>
+</ul>
+</section>
+
+<section>
+<h2>19. What Comes Next?</h2>
+<h3>Module 6: RAG and Vector Databases</h3>
+<p>
+In the next module, students will learn how to build AI applications
+that can retrieve information from private documents, company knowledge
+bases and large collections of data.
+</p>
+<ul>
+<li>What is Retrieval-Augmented Generation?</li>
+<li>Document loading and processing.</li>
+<li>Text splitting and chunking.</li>
+<li>Embeddings and semantic search.</li>
+<li>Vector databases.</li>
+<li>Similarity search.</li>
+<li>Building a document question-answering application.</li>
+</ul>
+</section>
+
+</div>
+
+<footer>
+<div class="brand">ANDROMIND INSTITUTE</div>
+<p>Where Ideas Become the Future</p>
+<p>AI | Robotics | Drone Technology | Computer Vision | Automation</p>
+<strong>Learn Today. Build Tomorrow.</strong>
+</footer>
+
+<script>
+const questions=[
+{
+q:"What is an AI agent?",
+a:["A computer keyboard","A system that uses AI and tools to work toward tasks","A simple database","A programming language"],
+c:1,
+e:"An AI agent uses an AI model, tools and orchestration to work toward a goal."
+},
+{
+q:"What is a tool in an AI agent?",
+a:["An external function or capability","A screen","A computer mouse","A text editor"],
+c:0,
+e:"Tools provide capabilities such as calculations, searches and database access."
+},
+{
+q:"What is function calling?",
+a:["Calling a person","A model requesting an application to execute a function","Installing Python","Creating a website"],
+c:1,
+e:"Function calling lets a model request a predefined function with arguments."
+},
+{
+q:"Who usually executes a function call?",
+a:["The user manually","The application","The model's text output itself","The keyboard"],
+c:1,
+e:"The application validates and executes the requested function."
+},
+{
+q:"What is the purpose of an agent loop?",
+a:["Repeat action and observation steps toward a task","Delete all messages","Increase screen resolution","Install a database"],
+c:0,
+e:"The agent loop coordinates decisions, tool actions and observations."
+},
+{
+q:"What does conversation memory do?",
+a:["Stores useful conversation context","Changes a CPU","Deletes API keys","Creates a network"],
+c:0,
+e:"Conversation memory keeps relevant previous messages available."
+},
+{
+q:"What is a multi-agent system?",
+a:["Multiple specialized agents working together","A single calculator","A text document","A web browser"],
+c:0,
+e:"Multi-agent systems coordinate multiple agents with different responsibilities."
+},
+{
+q:"What is RAG used for?",
+a:["Retrieving relevant information to support generation","Increasing monitor size","Changing Python syntax","Creating passwords"],
+c:0,
+e:"RAG retrieves external information and provides context to the language model."
+},
+{
+q:"What is n8n?",
+a:["A visual workflow automation platform","A programming language","A GPU","A database format"],
+c:0,
+e:"n8n connects applications, APIs and automation workflows."
+},
+{
+q:"What should an application do before executing a tool call?",
+a:["Execute anything automatically","Validate arguments and permissions","Ignore the tool name","Share all credentials"],
+c:1,
+e:"Tool calls should be validated and authorized by the application."
+},
+{
+q:"What is human-in-the-loop?",
+a:["A human reviews or approves selected actions","A computer loop","A model training method","A database query"],
+c:0,
+e:"Human-in-the-loop adds human oversight to important actions."
+},
+{
+q:"Which tool would calculate an invoice total?",
+a:["Calculator function","Weather API","Image viewer","Email inbox"],
+c:0,
+e:"A calculator tool can perform the arithmetic operation."
+},
+{
+q:"Why should agents have execution limits?",
+a:["To prevent uncontrolled repeated actions","To make prompts longer","To increase costs","To remove all memory"],
+c:0,
+e:"Execution limits help prevent runaway loops and excessive resource usage."
+},
+{
+q:"What is the purpose of tool descriptions?",
+a:["Explain when and how a tool should be used","Store passwords","Train a GPU","Create a database"],
+c:0,
+e:"Descriptions help the model identify appropriate tools and their purpose."
+},
+{
+q:"Should an AI agent have unrestricted database access?",
+a:["Yes, always","No, use least-privilege permissions","Only on weekends","It does not matter"],
+c:1,
+e:"Agents should receive only the permissions required for their task."
+}
+];
+
+function renderQuiz(){
+  const root=document.getElementById("quizQuestions");
+  root.innerHTML="";
+
+  questions.forEach((q,i)=>{
+    const div=document.createElement("div");
+    div.style.padding="15px";
+    div.style.borderBottom="1px solid #ddd";
+
+    const title=document.createElement("p");
+    const strong=document.createElement("strong");
+    strong.textContent=(i+1)+". "+q.q;
+    title.appendChild(strong);
+    div.appendChild(title);
+
+    q.a.forEach((answer,j)=>{
+      const label=document.createElement("label");
+      label.style.display="block";
+
+      const input=document.createElement("input");
+      input.type="radio";
+      input.name="question"+i;
+      input.value=j;
+
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(" "+answer));
+      div.appendChild(label);
+    });
+
+    const feedback=document.createElement("p");
+    feedback.id="feedback"+i;
+    div.appendChild(feedback);
+    root.appendChild(div);
+  });
+}
+
+function checkQuiz(){
+  let score=0;
+  let unanswered=0;
+
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(
+      'input[name="question'+i+'"]:checked'
+    );
+    const feedback=document.getElementById("feedback"+i);
+
+    if(!selected){
+      unanswered++;
+      feedback.textContent="Not answered.";
+      feedback.style.color="#b36b00";
+    }else if(Number(selected.value)===q.c){
+      score++;
+      feedback.textContent="Correct! "+q.e;
+      feedback.style.color="green";
+    }else{
+      feedback.textContent="Incorrect. "+q.e;
+      feedback.style.color="#c62828";
+    }
+  });
+
+  document.getElementById("quizResult").textContent=
+    "Your score: "+score+" / "+questions.length+
+    ". Unanswered: "+unanswered;
+}
+
+function resetQuiz(){
+  document.querySelectorAll('#quizQuestions input[type="radio"]')
+    .forEach(input=>input.checked=false);
+
+  document.querySelectorAll('[id^="feedback"]')
+    .forEach(item=>item.textContent="");
+
+  document.getElementById("quizResult").textContent="";
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>

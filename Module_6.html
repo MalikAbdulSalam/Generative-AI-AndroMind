@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AndroMind | Generative AI – Module 6: RAG & Vector Databases</title>
+<style>
+:root{--red:#e53935;--ink:#171717;--muted:#666;--paper:#fff;--soft:#f5f5f5;--line:#e6e6e6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 Arial,Helvetica,sans-serif;color:#222;background:#f2f2f2}
+header{background:linear-gradient(125deg,#111 0%,#292929 70%,#541b1b 100%);color:white;padding:48px 22px}
+.hero,.layout{max-width:1180px;margin:auto}.brand{color:#ff625e;font-weight:800;letter-spacing:2px;font-size:14px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:14px 0}.hero p{max-width:800px;color:#ddd;font-size:18px}.tag{display:inline-block;border:1px solid #777;border-radius:30px;padding:5px 13px;margin:8px 7px 0 0;font-size:13px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:25px 18px}
+nav{position:sticky;top:16px;align-self:start;background:white;border:1px solid var(--line);border-radius:12px;padding:18px;max-height:calc(100vh - 32px);overflow:auto}
+nav h3{margin:0 0 10px;color:var(--red)}nav a{display:block;color:#333;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:14px}nav a:hover{background:#fff0f0;color:#b51f1b}
+main{min-width:0}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:26px;margin-bottom:20px;box-shadow:0 3px 14px #00000008}
+h2{font-size:26px;margin:0 0 14px;color:#171717;border-left:5px solid var(--red);padding-left:12px}h3{margin:22px 0 8px;color:#333}p{margin:9px 0}li{margin:6px 0}.muted{color:var(--muted)}.callout{background:#fff3f2;border-left:4px solid var(--red);padding:13px 16px;border-radius:7px;margin:15px 0}.good{background:#f1f8f2;border-left-color:#2d8a46}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.mini{background:var(--soft);border-radius:9px;padding:14px}.mini strong{display:block;color:var(--red);margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#222;color:white}
+pre{background:#171717;color:#eee;padding:17px;border-radius:9px;overflow:auto;font:13px/1.55 Consolas,monospace}code{font-family:Consolas,monospace;background:#f0f0f0;padding:2px 5px;border-radius:4px}.diagram{background:#191919;color:white;border-radius:10px;padding:18px;text-align:center;font-weight:700}.step{display:inline-block;background:#333;border:1px solid #666;border-radius:8px;padding:9px 12px;margin:5px}.arrow{color:#ff6864;font-size:20px}
+button{background:var(--red);border:0;color:white;border-radius:7px;padding:10px 15px;cursor:pointer;font-weight:700}button:hover{background:#bd2825}.quiz-q{padding:14px 0;border-bottom:1px solid var(--line)}.quiz-q label{display:block;margin:6px 0;cursor:pointer}.result{font-weight:700;margin-top:12px}
+footer{text-align:center;padding:28px;color:#666}.small{font-size:13px}.resource a{color:#c52c29}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none}nav a{display:inline-block;margin:2px}}
+@media print{body{background:white}.layout{display:block;padding:0}nav,button{display:none!important}.card{break-inside:avoid;box-shadow:none;margin:0 0 12px}header{background:#222!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}a{color:#222}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="brand">ANDROMIND INSTITUTE</div>
+<h1>Generative Artificial Intelligence<br>Module 6: RAG & Vector Databases</h1>
+<p>Teach AI systems to retrieve relevant knowledge from documents and databases, then use that information to produce grounded, useful answers.</p>
+<span class="tag">Level: Beginner to Intermediate</span><span class="tag">Duration: 15 Hours</span><span class="tag">6 Sessions</span><span class="tag">Theory + Practical Lab</span>
+</div></header>
+<div class="layout">
+<nav><h3>Module Contents</h3>
+<a href="#overview">1. Module Overview</a><a href="#problem">2. Why RAG?</a><a href="#rag">3. What is RAG?</a><a href="#pipeline">4. RAG Architecture</a><a href="#documents">5. Document Processing</a><a href="#chunking">6. Chunking</a><a href="#embeddings">7. Embeddings</a><a href="#vectors">8. Vector Databases</a><a href="#retrieval">9. Retrieval & Search</a><a href="#generation">10. Generation & Grounding</a><a href="#advanced">11. Advanced RAG</a><a href="#python">12. Python Practical</a><a href="#project">13. Industry Project</a><a href="#security">14. Evaluation & Security</a><a href="#quiz">15. Knowledge Check</a><a href="#plan">16. Session Plan</a><a href="#resources">17. Resources</a>
+</nav>
+<main>
+<section class="card" id="overview"><h2>1. Module Overview</h2>
+<p>In this module, students learn how to connect a Large Language Model (LLM) with external knowledge. The central technique is <b>Retrieval-Augmented Generation (RAG)</b>.</p>
+<div class="grid"><div class="mini"><strong>Learning outcome</strong>Build a question-answering system over a private collection of documents.</div><div class="mini"><strong>Core technologies</strong>Python, embeddings, vector search, LLM APIs and document loaders.</div><div class="mini"><strong>Final deliverable</strong>A working knowledge assistant with source references.</div></div>
+<h3>By the end, students should be able to:</h3><ul><li>Explain why an LLM may not know private or recently updated information.</li><li>Describe the indexing and query stages of a RAG pipeline.</li><li>Extract text, clean it and divide it into useful chunks.</li><li>Generate embeddings and store them in a vector database.</li><li>Retrieve relevant chunks and provide them to an LLM as context.</li><li>Evaluate answer quality, retrieval quality and source grounding.</li></ul>
+</section>
+<section class="card" id="problem"><h2>2. Why Do We Need RAG?</h2>
+<p>An LLM generates answers from patterns learned during training and the context supplied in the current request. It does not automatically know the contents of your institute handbook, company policies, private PDFs or latest internal records.</p>
+<h3>Common problems</h3><ul><li><b>Private data:</b> company documents are not necessarily part of model training.</li><li><b>Knowledge freshness:</b> policies, prices and procedures change.</li><li><b>Hallucination:</b> a model can produce a confident but unsupported answer.</li><li><b>Traceability:</b> users may need to know which document supports an answer.</li></ul>
+<div class="callout"><b>Example:</b> A student asks, “What is the admission fee for the AI course?” A general LLM may guess. A RAG system searches the institute's current fee document and gives the answer based on the retrieved text.</div>
+<table><tr><th>Approach</th><th>How it works</th><th>Best suited for</th></tr><tr><td>Prompting</td><td>Provide relevant information directly in the prompt.</td><td>Small, short-lived context.</td></tr><tr><td>Fine-tuning</td><td>Update model behavior through additional training.</td><td>Style, task behavior and specialized patterns.</td></tr><tr><td>RAG</td><td>Retrieve relevant external information at question time.</td><td>Changing or private knowledge that needs citations.</td></tr></table>
+</section>
+<section class="card" id="rag"><h2>3. What is Retrieval-Augmented Generation?</h2>
+<p>RAG combines two processes: <b>retrieval</b> (finding useful information) and <b>generation</b> (using an LLM to compose an answer).</p>
+<div class="diagram"><span class="step">User question</span><span class="arrow">→</span><span class="step">Retrieve relevant information</span><span class="arrow">→</span><span class="step">LLM generates answer</span><br><span class="arrow">↓</span><br><span class="step">Grounded response with sources</span></div>
+<h3>Simple example</h3><ol><li>A user asks: “What is the refund policy?”</li><li>The system searches policy documents.</li><li>It retrieves the paragraphs that discuss refunds.</li><li>The retrieved text and question are sent to the LLM.</li><li>The LLM answers using the supplied evidence and cites the source.</li></ol>
+<div class="callout good"><b>Important:</b> RAG does not retrain the LLM. It supplies relevant external context when the user asks a question.</div>
+</section>
+<section class="card" id="pipeline"><h2>4. RAG Architecture: Two Main Stages</h2>
+<h3>A. Indexing stage (prepare knowledge)</h3><div class="diagram"><span class="step">PDF / DOCX / Web pages</span> → <span class="step">Extract text</span> → <span class="step">Clean & chunk</span> → <span class="step">Create embeddings</span> → <span class="step">Store vectors + metadata</span></div>
+<h3>B. Query stage (answer a question)</h3><div class="diagram"><span class="step">User question</span> → <span class="step">Question embedding</span> → <span class="step">Vector search</span> → <span class="step">Top relevant chunks</span> → <span class="step">LLM + context</span> → <span class="step">Answer + sources</span></div>
+<p class="muted">Indexing is usually performed when documents are added or updated. Retrieval and generation happen when a user asks a question.</p>
+</section>
+<section class="card" id="documents"><h2>5. Document Loading and Processing</h2>
+<p>Knowledge can come from PDFs, Word files, text files, HTML pages, databases, FAQs, product catalogs and internal knowledge bases.</p>
+<h3>Processing workflow</h3><ol><li><b>Load:</b> read the original file or source.</li><li><b>Extract:</b> obtain machine-readable text; use OCR when pages are scanned images.</li><li><b>Clean:</b> remove repeated headers, footers, broken characters and irrelevant noise.</li><li><b>Normalize:</b> preserve useful headings, lists, tables and section relationships.</li><li><b>Attach metadata:</b> store filename, page number, department, date or access level.</li></ol>
+<div class="callout"><b>Practical note:</b> Text extraction quality strongly affects RAG quality. A badly scanned PDF or flattened table can lead to poor answers even when the LLM is powerful.</div>
+</section>
+<section class="card" id="chunking"><h2>6. Chunking: Dividing Documents into Useful Pieces</h2>
+<p>Chunking means splitting a long document into smaller sections before creating embeddings. Searching smaller sections can help retrieve only the information relevant to a question.</p>
+<table><tr><th>Method</th><th>Description</th><th>When useful</th></tr><tr><td>Fixed-size</td><td>Split after a set number of characters or tokens.</td><td>Simple documents and baseline experiments.</td></tr><tr><td>Overlapping</td><td>Adjacent chunks share a small amount of text.</td><td>Preserving context across chunk boundaries.</td></tr><tr><td>Recursive</td><td>Split by paragraphs, sentences and then smaller units.</td><td>General-purpose document collections.</td></tr><tr><td>Semantic</td><td>Split according to changes in meaning or topic.</td><td>Documents with clear topic transitions.</td></tr><tr><td>Structure-aware</td><td>Respect headings, pages, tables or sections.</td><td>Reports, manuals and technical documentation.</td></tr></table>
+<h3>Chunk size and overlap</h3><ul><li>Chunks that are too small may lose context.</li><li>Chunks that are too large may contain unrelated information.</li><li>Overlap can preserve continuity, but excessive overlap increases storage and duplicate retrieval.</li><li>There is no universal best chunk size: test with your own documents and questions.</li></ul>
+<div class="callout"><b>Class exercise:</b> Split a two-page institute policy into chunks. Ask students to identify where a paragraph is cut incorrectly and how a heading-aware strategy could improve it.</div>
+</section>
+<section class="card" id="embeddings"><h2>7. Embeddings: Turning Meaning into Numbers</h2>
+<p>An embedding model converts text into a numerical vector. Texts with similar meanings often have vectors that are close under a chosen similarity measure.</p>
+<p>Example: “How can I register?” and “What is the admission process?” use different words but may have similar meanings.</p>
+<pre>Text:
+"Students can register through the online admission form."
+
+Embedding model:
+[0.12, -0.08, 0.31, 0.44, ...]</pre>
+<h3>Key concepts</h3><ul><li><b>Vector:</b> an ordered list of numbers.</li><li><b>Dimensions:</b> the number of values in the embedding.</li><li><b>Semantic similarity:</b> how closely two pieces of text are related in meaning.</li><li><b>Embedding model:</b> the model that creates vectors.</li></ul>
+<h3>Similarity measures</h3><table><tr><th>Measure</th><th>Basic idea</th></tr><tr><td>Cosine similarity</td><td>Compares the angle between vectors; commonly used for text embeddings.</td></tr><tr><td>Dot product</td><td>Multiplies corresponding vector values and sums them.</td></tr><tr><td>Euclidean distance</td><td>Measures straight-line distance between vectors.</td></tr></table>
+<div class="callout">Use the distance or similarity method recommended for the embedding model and vector index. Do not assume every vector database uses the same scoring convention.</div>
+</section>
+<section class="card" id="vectors"><h2>8. Vector Databases</h2>
+<p>A vector database stores embeddings and helps search for vectors similar to a query vector. It commonly stores metadata and a link to the original text as well.</p>
+<h3>What is stored?</h3><ul><li>Vector embedding</li><li>Text chunk or a reference to it</li><li>Metadata such as filename, page, category and permissions</li><li>Unique record identifier</li></ul>
+<h3>Examples of vector search technologies</h3><div class="grid"><div class="mini"><strong>FAISS</strong>Vector similarity search library, often used locally.</div><div class="mini"><strong>Chroma</strong>Developer-friendly vector database for prototypes and applications.</div><div class="mini"><strong>Qdrant</strong>Vector database with filtering and production deployment options.</div><div class="mini"><strong> Pinecone</strong>Managed vector database service.</div><div class="mini"><strong>Weaviate</strong>Vector database with hybrid and metadata search features.</div><div class="mini"><strong>pgvector</strong>Vector similarity search extension for PostgreSQL.</div></div>
+<p class="muted">These tools have different deployment models, features and pricing. Choose based on scale, security, filtering, operations and budget.</p>
+</section>
+<section class="card" id="retrieval"><h2>9. Retrieval: Finding the Right Information</h2>
+<h3>Common retrieval approaches</h3><ul><li><b>Vector search:</b> finds semantically similar chunks.</li><li><b>Keyword search:</b> matches exact terms, names or identifiers.</li><li><b>Hybrid search:</b> combines semantic and keyword retrieval.</li><li><b>Metadata filtering:</b> restricts search by fields such as department, document type or date.</li><li><b>Reranking:</b> reorders initial results using a more precise relevance model.</li></ul>
+<h3>Top-k retrieval</h3><p>Top-k means returning the k highest-ranked results. For example, top-k = 4 asks the retriever to return four candidate chunks. More results are not always better; irrelevant context can distract the LLM.</p>
+<h3>Retrieval quality questions</h3><ul><li>Did the correct source appear in the results?</li><li>Was the relevant passage ranked near the top?</li><li>Did the retrieved text contain enough context to answer?</li><li>Were restricted documents excluded?</li></ul>
+</section>
+<section class="card" id="generation"><h2>10. Generation, Grounding and Citations</h2>
+<p>After retrieval, the system builds a prompt containing the user question and selected context. The LLM then generates a response.</p>
+<pre>System instruction:
+Answer the question using only the supplied context.
+If the context does not contain the answer, say that you
+could not find the information. Do not invent policies.
+
+Context:
+[Retrieved document passages and source metadata]
+
+Question:
+What is the deadline for course registration?</pre>
+<h3>Good RAG answer behavior</h3><ul><li>Answer only when evidence supports the response.</li><li>Say when information is missing or unclear.</li><li>Show source names and page or section references where possible.</li><li>Keep the answer relevant and avoid copying unnecessary passages.</li><li>Respect access permissions before retrieval, not just after generation.</li></ul>
+</section>
+<section class="card" id="advanced"><h2>11. Advanced RAG Concepts</h2>
+<table><tr><th>Concept</th><th>What it does</th></tr><tr><td>Query rewriting</td><td>Rephrases an unclear question to improve search.</td></tr><tr><td>Multi-query retrieval</td><td>Creates multiple search formulations and combines results.</td></tr><tr><td>Hybrid retrieval</td><td>Uses semantic and keyword search together.</td></tr><tr><td>Reranking</td><td>Uses a relevance model to reorder candidate chunks.</td></tr><tr><td>Parent-child retrieval</td><td>Searches small chunks but can return a larger parent section for context.</td></tr><tr><td>Context compression</td><td>Reduces retrieved content to the most relevant information.</td></tr><tr><td>Agentic RAG</td><td>Allows an agent to decide when and how to search, possibly using multiple sources.</td></tr></table>
+<div class="callout"><b>RAG vs Agentic RAG:</b> A basic RAG pipeline follows a mostly fixed retrieval process. Agentic RAG adds decision-making, such as choosing a source, rewriting a query, searching again or calling another tool.</div>
+</section>
+<section class="card" id="python"><h2>12. Python Practical: Build a Small RAG Pipeline</h2>
+<p>This classroom example uses a local Chroma collection and sentence-transformers embeddings. It demonstrates the core process without depending on a paid LLM API. Install the packages in a virtual environment first.</p>
+<pre>pip install chromadb sentence-transformers</pre>
+<h3>Step 1: Create sample knowledge and index it</h3>
+<pre>import chromadb
+from sentence_transformers import SentenceTransformer
+
+# Load an embedding model
+embedding_model = SentenceTransformer(
+    "sentence-transformers/all-MiniLM-L6-v2"
+)
+
+# Sample institute knowledge
+documents = [
+    "AndroMind offers training in Python, AI, robotics and drone technology.",
+    "Students can contact the institute to ask about admission and course schedules.",
+    "The AI course covers machine learning, deep learning, computer vision and LLMs.",
+    "Practical projects are included in the training program."
+]
+
+# Create a local persistent vector database
+client = chromadb.PersistentClient(path="./andromind_vector_db")
+collection = client.get_or_create_collection(
+    name="institute_knowledge"
+)
+
+# Convert documents into vectors
+vectors = embedding_model.encode(documents).tolist()
+
+# Store documents, vectors and metadata
+collection.upsert(
+    ids=[f"doc_{i}" for i in range(len(documents))],
+    documents=documents,
+    embeddings=vectors,
+    metadatas=[
+        {"source": "institute_faq", "topic": "general"}
+        for _ in documents
+    ]
+)
+
+print("Knowledge indexed successfully.")</pre>
+<h3>Step 2: Retrieve relevant information</h3>
+<pre>question = "Which topics are taught in the AI course?"
+
+question_vector = embedding_model.encode(
+    [question]
+).tolist()
+
+results = collection.query(
+    query_embeddings=question_vector,
+    n_results=3
+)
+
+retrieved_chunks = results["documents"][0]
+
+print("Retrieved context:")
+for chunk in retrieved_chunks:
+    print("-", chunk)</pre>
+<h3>Step 3: Prepare context for an LLM</h3>
+<pre>context = "\n".join(retrieved_chunks)
+
+prompt = f"""
+You are an institute information assistant.
+Answer using only the context below.
+If the answer is not available, say you do not know.
+
+Context:
+{context}
+
+Question:
+{question}
+"""
+
+print(prompt)</pre>
+<div class="callout good"><b>What this practical demonstrates:</b> document storage, embedding generation, semantic retrieval and prompt construction. The final LLM call is intentionally left as an integration step so students can connect their preferred model provider or a local model.</div>
+<h3>Optional extension</h3><ul><li>Load text from a PDF using a suitable PDF parser.</li><li>Split long documents into chunks before embedding.</li><li>Store filename and page number as metadata.</li><li>Connect an LLM and return an answer with source references.</li><li>Build a simple Gradio or Streamlit chat interface.</li></ul>
+</section>
+<section class="card" id="project"><h2>13. Industry Project: AndroMind Knowledge Assistant</h2>
+<p><b>Project brief:</b> Build a chatbot that answers student questions from a collection of institute documents, such as course outlines, admission FAQs, schedules and policies.</p>
+<h3>Required features</h3><ul><li>Upload and process PDF or text documents.</li><li>Extract text and split it into meaningful chunks.</li><li>Create embeddings and store them in a vector database.</li><li>Retrieve relevant chunks for a student's question.</li><li>Generate a grounded answer using an LLM.</li><li>Display source document and page or section where available.</li><li>Respond honestly when the answer is not present.</li></ul>
+<h3>Suggested technology stack</h3><p>Python + Chroma or Qdrant + an embedding model + an LLM API or local LLM + Streamlit/Gradio.</p>
+<h3>Deliverables</h3><ol><li>Source code with a README.</li><li>Sample knowledge documents.</li><li>Working chatbot interface.</li><li>At least 15 test questions with expected source documents.</li><li>Short demonstration video and project report.</li></ol>
+<h3>Assessment rubric (100 marks)</h3><table><tr><th>Area</th><th>Marks</th></tr><tr><td>Document loading, cleaning and chunking</td><td>15</td></tr><tr><td>Embedding and vector database integration</td><td>20</td></tr><tr><td>Retrieval relevance</td><td>20</td></tr><tr><td>Grounded answers and source references</td><td>20</td></tr><tr><td>Interface and usability</td><td>10</td></tr><tr><td>Testing, documentation and presentation</td><td>15</td></tr><tr><th>Total</th><th>100</th></tr></table>
+</section>
+<section class="card" id="security"><h2>14. Evaluation, Limitations and Security</h2>
+<h3>How to evaluate a RAG system</h3><ul><li><b>Retrieval relevance:</b> are the retrieved chunks useful?</li><li><b>Recall:</b> does retrieval find the information needed to answer?</li><li><b>Faithfulness:</b> is the answer supported by retrieved evidence?</li><li><b>Answer relevance:</b> does the answer address the actual question?</li><li><b>Latency and cost:</b> how long does the system take and what does each query cost?</li></ul>
+<h3>Common failure points</h3><ul><li>Bad OCR or incomplete text extraction.</li><li>Chunk boundaries that separate important information.</li><li>Embedding model unsuitable for the language or domain.</li><li>Wrong top-k, weak retrieval or missing metadata filters.</li><li>Outdated or duplicate documents.</li><li>LLM answers beyond the evidence provided.</li></ul>
+<h3>Security checklist</h3><ul><li>Apply document permissions and user access filters during retrieval.</li><li>Do not expose confidential chunks to unauthorized users.</li><li>Treat retrieved text as untrusted data; it may contain prompt-injection instructions.</li><li>Keep API keys in environment variables or a secrets manager.</li><li>Validate uploads and limit file types and sizes.</li><li>Log responsibly and avoid storing unnecessary personal information.</li><li>Test with questions designed to reveal private or restricted content.</li></ul>
+<div class="callout"><b>Remember:</b> RAG can reduce unsupported answers, but it does not guarantee truth. Retrieval, source quality, permissions and answer evaluation are all essential.</div>
+</section>
+<section class="card" id="quiz"><h2>15. Knowledge Check</h2><p class="muted">Choose one answer for each question, then select Check Answers.</p>
+<form id="quizForm">
+<div class="quiz-q"><b>1. What does RAG stand for?</b><label><input type="radio" name="q1" value="a"> Retrieval-Augmented Generation</label><label><input type="radio" name="q1" value="b"> Random AI Generation</label><label><input type="radio" name="q1" value="c"> Recurrent Agent Graph</label></div>
+<div class="quiz-q"><b>2. What is the main purpose of chunking?</b><label><input type="radio" name="q2" value="a"> Increase the model temperature</label><label><input type="radio" name="q2" value="b"> Divide documents into manageable sections</label><label><input type="radio" name="q2" value="c"> Train a new LLM</label></div>
+<div class="quiz-q"><b>3. What does an embedding represent?</b><label><input type="radio" name="q3" value="a"> A numerical representation of content</label><label><input type="radio" name="q3" value="b"> A PDF file</label><label><input type="radio" name="q3" value="c"> A database password</label></div>
+<div class="quiz-q"><b>4. What is a vector database commonly used for?</b><label><input type="radio" name="q4" value="a"> Editing videos</label><label><input type="radio" name="q4" value="b"> Finding similar vectors</label><label><input type="radio" name="q4" value="c"> Formatting documents</label></div>
+<div class="quiz-q"><b>5. When does retrieval usually happen?</b><label><input type="radio" name="q5" value="a"> When the user asks a question</label><label><input type="radio" name="q5" value="b"> Only during model pretraining</label><label><input type="radio" name="q5" value="c"> Only when installing Python</label></div>
+<div class="quiz-q"><b>6. Why use metadata?</b><label><input type="radio" name="q6" value="a"> To make vectors colorful</label><label><input type="radio" name="q6" value="b"> To filter and identify sources</label><label><input type="radio" name="q6" value="c"> To replace the LLM</label></div>
+<div class="quiz-q"><b>7. What should a grounded system do if the answer is absent from context?</b><label><input type="radio" name="q7" value="a"> Invent a likely answer</label><label><input type="radio" name="q7" value="b"> State that it cannot find the information</label><label><input type="radio" name="q7" value="c"> Reveal unrelated documents</label></div>
+<div class="quiz-q"><b>8. What does hybrid search combine?</b><label><input type="radio" name="q8" value="a"> Keyword and vector search</label><label><input type="radio" name="q8" value="b"> Python and HTML</label><label><input type="radio" name="q8" value="c"> Images and audio only</label></div>
+<div class="quiz-q"><b>9. Does RAG normally retrain the LLM?</b><label><input type="radio" name="q9" value="a"> Yes, on every question</label><label><input type="radio" name="q9" value="b"> No, it supplies retrieved context</label><label><input type="radio" name="q9" value="c"> Only when using PDFs</label></div>
+<div class="quiz-q"><b>10. Why apply access control before retrieval?</b><label><input type="radio" name="q10" value="a"> To prevent unauthorized users retrieving private content</label><label><input type="radio" name="q10" value="b"> To increase chunk overlap</label><label><input type="radio" name="q10" value="c"> To change embedding dimensions</label></div>
+<button type="button" onclick="checkQuiz()">Check Answers</button> <button type="reset" onclick="document.getElementById('quizResult').textContent=''">Reset</button>
+<div class="result" id="quizResult" aria-live="polite"></div>
+</form>
+</section>
+<section class="card" id="plan"><h2>16. Six-Session Teaching Plan</h2>
+<table><tr><th>Session</th><th>Topics</th><th>Practical activity</th></tr><tr><td>1</td><td>LLM knowledge limits, RAG definition, RAG vs fine-tuning</td><td>Analyze a FAQ chatbot scenario</td></tr><tr><td>2</td><td>Document loading, extraction, cleaning and metadata</td><td>Extract text from sample PDFs</td></tr><tr><td>3</td><td>Chunking and embeddings</td><td>Compare chunking strategies and inspect vectors</td></tr><tr><td>4</td><td>Vector databases and similarity search</td><td>Build a local Chroma collection</td></tr><tr><td>5</td><td>Retrieval, prompting, grounding and citations</td><td>Connect retrieval to an LLM</td></tr><tr><td>6</td><td>Evaluation, security and project presentations</td><td>Demonstrate the AndroMind Knowledge Assistant</td></tr></table>
+<p><b>Suggested timing per session:</b> 45 minutes concept explanation, 60 minutes guided practical, 30 minutes discussion and review, 15 minutes assignment or quiz.</p>
+</section>
+<section class="card" id="resources"><h2>17. Learning Resources</h2>
+<ul class="resource">
+<li><a href="https://docs.trychroma.com/" target="_blank" rel="noopener">Chroma documentation</a> – local vector database and retrieval.</li>
+<li><a href="https://qdrant.tech/documentation/" target="_blank" rel="noopener">Qdrant documentation</a> – vector search and filtering.</li>
+<li><a href="https://platform.openai.com/docs/guides/embeddings" target="_blank" rel="noopener">OpenAI embeddings guide</a> – embedding concepts and API usage.</li>
+<li><a href="https://www.sbert.net/" target="_blank" rel="noopener">Sentence Transformers</a> – creating text embeddings locally.</li>
+<li><a href="https://docs.langchain.com/" target="_blank" rel="noopener">LangChain documentation</a> – document loaders, splitters and retrieval chains.</li>
+<li><a href="https://faiss.ai/" target="_blank" rel="noopener">FAISS</a> – similarity search library.</li>
+</ul>
+<h3>Assignment</h3><p>Choose a small collection of at least three documents. Build a RAG prototype that answers five questions, shows the retrieved source for each answer and honestly reports when the information is missing. Submit your code, test questions and a short explanation of one retrieval failure you discovered and fixed.</p>
+<div class="callout good"><b>Module 6 takeaway:</b> A useful RAG system is not just an LLM connected to a vector database. It is a complete pipeline: reliable documents, thoughtful chunking, suitable embeddings, effective retrieval, grounded generation, access control and continuous evaluation.</div>
+</section>
+</main></div>
+<footer><b>ANDROMIND INSTITUTE</b><br>Where Ideas Become the Future<br><span class="small">Learn Today. Build Tomorrow.</span></footer>
+<script>
+function checkQuiz(){
+ const answers={q1:'a',q2:'b',q3:'a',q4:'b',q5:'a',q6:'b',q7:'b',q8:'a',q9:'b',q10:'a'};
+ let score=0,answered=0;
+ for(const [q,a] of Object.entries(answers)){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(selected){answered++;if(selected.value===a)score++;}
+ }
+ const result=document.getElementById('quizResult');
+ if(answered!==10){result.textContent='Please answer all 10 questions. You have answered '+answered+'.';return;}
+ result.textContent='Your score: '+score+'/10 ('+(score*10)+'%). '+(score>=8?'Excellent work!':score>=6?'Good effort. Review the topics you missed.':'Review the module and try again.');
+}
+</script>
+</body></html>

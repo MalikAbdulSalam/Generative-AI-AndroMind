@@ -1,0 +1,1342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AndroMind | Generative AI - Module 4: AI APIs</title>
+<style>
+:root {
+  --red:#e53935;
+  --dark:#171717;
+  --light:#f5f6f8;
+  --white:#fff;
+  --border:#e3e3e3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+  background:var(--light);
+  color:var(--dark);
+}
+header{
+  background:linear-gradient(120deg,#171717,#383838);
+  color:white;
+  text-align:center;
+  padding:45px 20px;
+  border-bottom:5px solid var(--red);
+}
+header h1{font-size:34px;margin:8px 0}
+header h2{color:white;border:0}
+.brand{color:var(--red);font-weight:bold;letter-spacing:2px}
+nav{
+  background:#222;
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:14px;
+  padding:12px;
+}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:#ff7777}
+.container{max-width:1050px;margin:auto;padding:20px}
+section{
+  background:white;
+  padding:25px;
+  margin:20px 0;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+h2{color:var(--red);border-bottom:2px solid #eee;padding-bottom:8px}
+h3{margin-top:25px}
+.tag{
+  display:inline-block;
+  background:#ffe8e8;
+  color:#b71c1c;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+.card{
+  background:#fafafa;
+  border:1px solid var(--border);
+  border-left:4px solid var(--red);
+  border-radius:8px;
+  padding:16px;
+}
+pre,.code{
+  background:#202124;
+  color:#f5f5f5;
+  padding:16px;
+  border-radius:8px;
+  overflow-x:auto;
+  white-space:pre-wrap;
+}
+.note{
+  background:#edf5ff;
+  border-left:4px solid #2878c8;
+  padding:14px;
+  margin:15px 0;
+}
+.warning{
+  background:#fff4e5;
+  border-left:4px solid #ed9b19;
+  padding:14px;
+  margin:15px 0;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #ddd;padding:11px;text-align:left}
+th{background:#222;color:white}
+button{
+  background:var(--red);
+  color:white;
+  padding:11px 18px;
+  border:0;
+  border-radius:6px;
+  cursor:pointer;
+  margin:5px 0;
+}
+button:hover{background:#bd2926}
+input,textarea,select{
+  width:100%;
+  padding:11px;
+  margin:8px 0;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font:inherit;
+}
+.result{font-weight:bold;margin-top:15px}
+footer{
+  background:#171717;
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:30px;
+}
+footer strong{color:var(--red)}
+@media print{
+  nav{display:none}
+  body{background:white}
+  section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ANDROMIND INSTITUTE</div>
+  <h1>Generative Artificial Intelligence</h1>
+  <h2>Module 4: AI APIs and Application Development</h2>
+  <p>From AI Prompts to Real-World AI Applications</p>
+  <p><strong>Learn Today. Build Tomorrow.</strong></p>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#api">API Fundamentals</a>
+  <a href="#http">HTTP</a>
+  <a href="#auth">Authentication</a>
+  <a href="#python">Python</a>
+  <a href="#responses">Responses</a>
+  <a href="#errors">Errors</a>
+  <a href="#labs">Labs</a>
+  <a href="#project">Project</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="container">
+
+<section id="overview">
+<span class="tag">MODULE 04</span>
+<h2>1. Module Overview</h2>
+
+<p>
+In previous modules, students learned about Generative AI, Large Language
+Models and Prompt Engineering. Now we will learn how to connect AI models
+with our own software applications.
+</p>
+
+<p>
+An AI API allows a Python application, website, mobile app or automation
+system to communicate with an AI model and use its capabilities.
+</p>
+
+<div class="grid">
+<div class="card"><strong>Duration</strong><br>12 Hours</div>
+<div class="card"><strong>Sessions</strong><br>6 Sessions</div>
+<div class="card"><strong>Level</strong><br>Beginner to Intermediate</div>
+<div class="card"><strong>Technology</strong><br>Python + REST APIs</div>
+</div>
+
+<h3>Learning Objectives</h3>
+<ul>
+<li>Understand APIs and how they work.</li>
+<li>Understand REST APIs and HTTP methods.</li>
+<li>Learn API endpoints, headers and request bodies.</li>
+<li>Understand API keys and authentication.</li>
+<li>Connect Python applications to AI APIs.</li>
+<li>Send prompts and receive model responses.</li>
+<li>Process JSON responses using Python.</li>
+<li>Handle API errors and manage usage costs.</li>
+<li>Build an AI-powered application.</li>
+</ul>
+</section>
+
+<section id="api">
+<h2>2. What is an API?</h2>
+
+<p>
+API stands for Application Programming Interface. It is a way for different
+software systems to communicate with each other.
+</p>
+
+<p>
+For example, imagine you build a website and want to add an AI chatbot.
+Instead of building your own language model, your application can send
+a request to an AI provider through its API.
+</p>
+
+<h3>Real-World Example</h3>
+<div class="grid">
+<div class="card">
+<strong>1. User</strong>
+<p>Enters a question in a chatbot.</p>
+</div>
+<div class="card">
+<strong>2. Application</strong>
+<p>Prepares the question and sends an API request.</p>
+</div>
+<div class="card">
+<strong>3. AI API</strong>
+<p>Forwards the request to an AI model.</p>
+</div>
+<div class="card">
+<strong>4. AI Model</strong>
+<p>Generates a response.</p>
+</div>
+<div class="card">
+<strong>5. Application</strong>
+<p>Receives and displays the response.</p>
+</div>
+</div>
+
+<h3>Simple API Communication</h3>
+<pre>
+User
+ |
+ v
+Python Application
+ |
+ | HTTP Request
+ v
+AI API
+ |
+ v
+AI Model
+ |
+ | Generated Response
+ v
+Python Application
+ |
+ v
+User
+</pre>
+
+<h3>Why Do We Use APIs?</h3>
+<ul>
+<li>Connect applications to AI models.</li>
+<li>Access external services.</li>
+<li>Integrate payment systems.</li>
+<li>Retrieve weather and financial data.</li>
+<li>Build chatbots and virtual assistants.</li>
+<li>Automate business processes.</li>
+</ul>
+
+<h3>Examples of API Providers</h3>
+<div class="grid">
+<div class="card"><strong>OpenAI API</strong><br>Language and multimodal AI models.<br><a href="https://platform.openai.com/" target="_blank">Visit Platform</a></div>
+<div class="card"><strong>Google Gemini API</strong><br>Generative AI model integration.<br><a href="https://ai.google.dev/" target="_blank">Visit Documentation</a></div>
+<div class="card"><strong>Anthropic API</strong><br>Claude model integration.<br><a href="https://docs.anthropic.com/" target="_blank">Visit Documentation</a></div>
+<div class="card"><strong>Hugging Face</strong><br>Access models and inference services.<br><a href="https://huggingface.co/docs" target="_blank">Visit Documentation</a></div>
+</div>
+</section>
+
+<section id="http">
+<h2>3. Understanding REST APIs and HTTP</h2>
+
+<p>
+REST is an architectural style commonly used to build web APIs.
+It allows applications to communicate through HTTP requests.
+</p>
+
+<h3>Important HTTP Methods</h3>
+<table>
+<tr><th>Method</th><th>Purpose</th><th>Example</th></tr>
+<tr><td>GET</td><td>Retrieve information</td><td>Get user details</td></tr>
+<tr><td>POST</td><td>Send data or create a resource</td><td>Send a prompt to an AI API</td></tr>
+<tr><td>PUT</td><td>Replace a resource</td><td>Update a complete profile</td></tr>
+<tr><td>PATCH</td><td>Update part of a resource</td><td>Change a username</td></tr>
+<tr><td>DELETE</td><td>Remove a resource</td><td>Delete a record</td></tr>
+</table>
+
+<h3>What is an Endpoint?</h3>
+<p>
+An endpoint is a specific URL through which an API provides a particular
+operation or resource.
+</p>
+<pre>
+https://api.example.com/v1/chat/completions
+</pre>
+<p>
+This is an illustrative endpoint. Actual endpoints depend on the API provider.
+</p>
+
+<h3>Components of an API Request</h3>
+<div class="grid">
+<div class="card"><strong>URL</strong><p>Where the request is sent.</p></div>
+<div class="card"><strong>Method</strong><p>What operation is requested.</p></div>
+<div class="card"><strong>Headers</strong><p>Metadata and authentication details.</p></div>
+<div class="card"><strong>Body</strong><p>Data sent to the API.</p></div>
+</div>
+
+<h3>HTTP Status Codes</h3>
+<table>
+<tr><th>Status</th><th>Meaning</th></tr>
+<tr><td>200</td><td>Request successful</td></tr>
+<tr><td>201</td><td>Resource created</td></tr>
+<tr><td>400</td><td>Bad request</td></tr>
+<tr><td>401</td><td>Authentication required or invalid</td></tr>
+<tr><td>403</td><td>Permission denied</td></tr>
+<tr><td>404</td><td>Resource not found</td></tr>
+<tr><td>429</td><td>Rate limit or quota exceeded</td></tr>
+<tr><td>500</td><td>Internal server error</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4. Understanding JSON</h2>
+
+<p>
+JSON stands for JavaScript Object Notation. It is a lightweight format
+used to exchange structured data between applications.
+</p>
+
+<h3>Example JSON Object</h3>
+<pre>
+{
+  "name": "Ali",
+  "age": 22,
+  "city": "Wah Cantt",
+  "is_student": true,
+  "skills": ["Python", "AI", "Machine Learning"]
+}
+</pre>
+
+<h3>JSON Data Types</h3>
+<table>
+<tr><th>Type</th><th>Example</th></tr>
+<tr><td>String</td><td>"Ali"</td></tr>
+<tr><td>Number</td><td>25</td></tr>
+<tr><td>Boolean</td><td>true / false</td></tr>
+<tr><td>Array</td><td>["Python", "AI"]</td></tr>
+<tr><td>Object</td><td>{"name":"Ali"}</td></tr>
+<tr><td>Null</td><td>null</td></tr>
+</table>
+
+<h3>Python and JSON</h3>
+<pre>
+import json
+
+student = {
+    "name": "Ali",
+    "age": 22,
+    "course": "Artificial Intelligence"
+}
+
+# Convert Python dictionary into JSON string
+json_data = json.dumps(student, indent=4)
+
+print(json_data)
+
+# Convert JSON string into Python dictionary
+data = json.loads(json_data)
+
+print(data["name"])
+</pre>
+</section>
+
+<section id="auth">
+<h2>5. API Keys and Authentication</h2>
+
+<p>
+Many AI API providers require authentication before allowing applications
+to access their services.
+</p>
+
+<p>
+An API key is a secret credential that identifies and authorizes an
+application to use an API.
+</p>
+
+<h3>How API Authentication Works</h3>
+<pre>
+1. Create an account with an API provider.
+2. Generate an API key.
+3. Store the key securely.
+4. Include it in the required request header.
+5. The provider validates the key.
+6. The API processes an authorized request.
+</pre>
+
+<h3>Example Authorization Header</h3>
+<pre>
+Authorization: Bearer YOUR_API_KEY
+Content-Type: application/json
+</pre>
+
+<div class="warning">
+<strong>Important Security Rule:</strong>
+Never publish your API key in GitHub repositories, frontend JavaScript,
+public websites, screenshots or shared documents.
+</div>
+
+<h3>Using Environment Variables</h3>
+<p>Install the required package:</p>
+<pre>
+pip install python-dotenv
+</pre>
+
+<p>Create a file named <strong>.env</strong>:</p>
+<pre>
+OPENAI_API_KEY=your_secret_api_key
+</pre>
+
+<p>Load the key in Python:</p>
+<pre>
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+api_key = os.getenv("OPENAI_API_KEY")
+
+if not api_key:
+    raise ValueError("API key is missing")
+
+print("API key loaded successfully")
+</pre>
+
+<p>Create a <strong>.gitignore</strong> file:</p>
+<pre>
+.env
+__pycache__/
+.venv/
+</pre>
+</section>
+
+<section id="python">
+<h2>6. Connecting Python with AI APIs</h2>
+
+<p>
+Python applications can communicate with APIs using libraries such as
+requests or official provider SDKs.
+</p>
+
+<h3>6.1 Install Required Libraries</h3>
+<pre>
+pip install requests python-dotenv openai
+</pre>
+
+<h3>6.2 Sending a Basic HTTP Request</h3>
+<pre>
+import requests
+
+url = "https://api.example.com/users"
+
+response = requests.get(url, timeout=20)
+
+print("Status:", response.status_code)
+print("Response:", response.text)
+</pre>
+
+<p>
+This example demonstrates the structure of a GET request. The example
+endpoint is illustrative and should be replaced with a real API endpoint.
+</p>
+
+<h3>6.3 Sending POST Requests</h3>
+<pre>
+import requests
+
+url = "https://api.example.com/messages"
+
+data = {
+    "message": "Hello from Python"
+}
+
+response = requests.post(
+    url,
+    json=data,
+    timeout=20
+)
+
+print(response.status_code)
+print(response.text)
+</pre>
+
+<h3>6.4 Calling an AI Model Using the OpenAI Python SDK</h3>
+
+<p>Install the official SDK:</p>
+<pre>
+pip install openai python-dotenv
+</pre>
+
+<p>Create a Python file named <strong>ai_chat.py</strong>:</p>
+<pre>
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+
+api_key = os.getenv("OPENAI_API_KEY")
+
+if not api_key:
+    raise ValueError("OPENAI_API_KEY is not configured")
+
+client = OpenAI(api_key=api_key)
+
+response = client.responses.create(
+    model="gpt-4.1-mini",
+    input="Explain Artificial Intelligence to a beginner."
+)
+
+print(response.output_text)
+</pre>
+
+<div class="note">
+The model name above is an example. Model availability, naming and pricing
+depend on the provider and account. Check current provider documentation
+before running the code.
+</div>
+
+<h3>6.5 Building a Simple Chatbot</h3>
+<pre>
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+print("AI Chatbot Started")
+print("Type exit to stop.")
+
+while True:
+    user_message = input("You: ")
+
+    if user_message.lower() == "exit":
+        print("Chatbot stopped.")
+        break
+
+    try:
+        response = client.responses.create(
+            model="gpt-4.1-mini",
+            input=user_message
+        )
+
+        print("AI:", response.output_text)
+
+    except Exception as error:
+        print("An error occurred:", error)
+</pre>
+
+<p>
+This is a basic chatbot. Each request is independent; it does not retain
+previous conversation history. A production chatbot needs a conversation
+history strategy and appropriate data handling.
+</p>
+</section>
+
+<section id="responses">
+<h2>7. Understanding AI API Responses</h2>
+
+<p>
+When an application sends a request to an AI API, the provider returns
+a response. The response may contain generated text, usage information,
+metadata and other fields.
+</p>
+
+<h3>Example Conceptual Response</h3>
+<pre>
+{
+  "id": "response_example",
+  "status": "completed",
+  "output_text": "Artificial Intelligence is...",
+  "usage": {
+    "input_tokens": 20,
+    "output_tokens": 45
+  }
+}
+</pre>
+
+<p>
+This is a simplified teaching example, not a guaranteed response schema
+for every provider.
+</p>
+
+<h3>Accessing JSON Data in Python</h3>
+<pre>
+import json
+
+response_data = {
+    "name": "Ali",
+    "course": "Generative AI",
+    "completed": True
+}
+
+print(response_data["name"])
+print(response_data["course"])
+
+json_text = json.dumps(response_data)
+print(json_text)
+</pre>
+
+<h3>Understanding Token Usage</h3>
+<ul>
+<li>Input tokens: Text sent to the model.</li>
+<li>Output tokens: Text generated by the model.</li>
+<li>Total usage: Depends on the provider's billing rules.</li>
+<li>Model selection can affect cost, speed and capabilities.</li>
+</ul>
+
+<div class="warning">
+Always check actual usage and billing information from the API provider.
+Do not assume that all models charge the same amount.
+</div>
+</section>
+
+<section id="errors">
+<h2>8. API Error Handling</h2>
+
+<p>
+API requests can fail for different reasons. Good applications should
+handle errors instead of crashing unexpectedly.
+</p>
+
+<h3>Common Problems</h3>
+<table>
+<tr><th>Error</th><th>Possible Reason</th><th>Solution</th></tr>
+<tr><td>401</td><td>Invalid API key</td><td>Check authentication</td></tr>
+<tr><td>403</td><td>Insufficient permissions</td><td>Check account access</td></tr>
+<tr><td>404</td><td>Incorrect endpoint or resource</td><td>Verify the URL</td></tr>
+<tr><td>429</td><td>Rate limit or quota exceeded</td><td>Check limits and retry policy</td></tr>
+<tr><td>500</td><td>Provider server issue</td><td>Retry safely later</td></tr>
+<tr><td>Timeout</td><td>Slow or unavailable connection</td><td>Use sensible timeouts</td></tr>
+</table>
+
+<h3>Python Error Handling Example</h3>
+<pre>
+import requests
+
+url = "https://api.example.com/data"
+
+try:
+    response = requests.get(url, timeout=15)
+    response.raise_for_status()
+
+    data = response.json()
+    print(data)
+
+except requests.exceptions.Timeout:
+    print("The request timed out.")
+
+except requests.exceptions.HTTPError as error:
+    print("HTTP error:", error)
+
+except requests.exceptions.RequestException as error:
+    print("Connection error:", error)
+
+except ValueError:
+    print("The server returned invalid JSON.")
+</pre>
+
+<h3>Important Production Practices</h3>
+<ul>
+<li>Use timeouts.</li>
+<li>Validate user input.</li>
+<li>Handle rate limits.</li>
+<li>Use controlled retries for temporary failures.</li>
+<li>Avoid logging API keys and private data.</li>
+<li>Monitor errors and API usage.</li>
+</ul>
+</section>
+
+<section>
+<h2>9. AI API Cost, Latency and Rate Limits</h2>
+
+<h3>Cost</h3>
+<p>
+Many AI services charge according to token usage, model selection or
+other service-specific factors.
+</p>
+
+<h3>Latency</h3>
+<p>
+Latency is the time taken for a request to receive a response.
+It can be affected by model size, network conditions, input length
+and provider load.
+</p>
+
+<h3>Rate Limits</h3>
+<p>
+Rate limits control how frequently an application can make API requests.
+They may be measured using requests per minute or tokens per minute.
+</p>
+
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Cost</td><td>Expense of using an API</td></tr>
+<tr><td>Latency</td><td>Response time</td></tr>
+<tr><td>RPM</td><td>Requests per minute</td></tr>
+<tr><td>TPM</td><td>Tokens per minute</td></tr>
+<tr><td>Quota</td><td>Allowed usage allocation</td></tr>
+</table>
+
+<h3>How to Reduce Cost and Latency</h3>
+<ul>
+<li>Use an appropriate model for each task.</li>
+<li>Send only relevant context.</li>
+<li>Limit unnecessary output length.</li>
+<li>Cache suitable repeated results.</li>
+<li>Monitor API usage and application performance.</li>
+<li>Use asynchronous processing when suitable.</li>
+</ul>
+</section>
+
+<section>
+<h2>10. Building a Basic AI Application Architecture</h2>
+
+<p>
+A typical AI-powered application has multiple components working together.
+</p>
+
+<pre>
+          USER
+            |
+            v
+     FRONTEND INTERFACE
+      (Website / App)
+            |
+            v
+       BACKEND SERVER
+          (Python)
+            |
+       +----+----+
+       |         |
+       v         v
+  VALIDATION   API KEY
+       |      MANAGEMENT
+       +----+----+
+            |
+            v
+         AI API
+            |
+            v
+         AI MODEL
+            |
+            v
+      GENERATED OUTPUT
+            |
+            v
+      BACKEND PROCESSING
+            |
+            v
+       FRONTEND DISPLAY
+            |
+            v
+           USER
+</pre>
+
+<h3>Common Technologies</h3>
+<div class="grid">
+<div class="card"><strong>Frontend</strong><p>HTML, CSS, JavaScript, React</p></div>
+<div class="card"><strong>Backend</strong><p>Python, Flask, FastAPI, Django</p></div>
+<div class="card"><strong>AI Integration</strong><p>Provider APIs and SDKs</p></div>
+<div class="card"><strong>Database</strong><p>SQLite, PostgreSQL, MongoDB</p></div>
+</div>
+</section>
+
+<section>
+<h2>11. Practical Lab: AI Text Generator</h2>
+
+<p>
+Build a simple application that accepts a topic and generates text using
+an AI API.
+</p>
+
+<h3>Project Structure</h3>
+<pre>
+ai_text_generator/
+|
+|-- app.py
+|-- .env
+|-- .gitignore
+</pre>
+
+<h3>app.py</h3>
+<pre>
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+
+api_key = os.getenv("OPENAI_API_KEY")
+
+if not api_key:
+    raise ValueError("API key is missing")
+
+client = OpenAI(api_key=api_key)
+
+topic = input("Enter a topic: ")
+
+prompt = f"""
+Write a beginner-friendly explanation about:
+{topic}
+
+Include:
+1. Definition
+2. Explanation
+3. Three examples
+4. Summary
+"""
+
+try:
+    response = client.responses.create(
+        model="gpt-4.1-mini",
+        input=prompt
+    )
+
+    print("\nGenerated Content:")
+    print(response.output_text)
+
+except Exception as error:
+    print("Error:", error)
+</pre>
+
+<h3>Student Tasks</h3>
+<ol>
+<li>Run the application.</li>
+<li>Enter different topics.</li>
+<li>Modify the prompt structure.</li>
+<li>Compare the generated responses.</li>
+<li>Add error handling.</li>
+<li>Measure the time taken for responses.</li>
+</ol>
+</section>
+
+<section>
+<h2>12. Practical Lab: AI Chatbot with Conversation History</h2>
+
+<p>
+In the previous chatbot example, every request was independent.
+Now we will maintain a short conversation history in Python.
+</p>
+
+<pre>
+import os
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+conversation = [
+    {
+        "role": "system",
+        "content": "You are a helpful AI tutor. Explain concepts simply."
+    }
+]
+
+print("Type exit to stop.")
+
+while True:
+    message = input("You: ")
+
+    if message.lower() == "exit":
+        break
+
+    conversation.append({
+        "role": "user",
+        "content": message
+    })
+
+    try:
+        response = client.responses.create(
+            model="gpt-4.1-mini",
+            input=conversation
+        )
+
+        answer = response.output_text
+
+        print("AI:", answer)
+
+        conversation.append({
+            "role": "assistant",
+            "content": answer
+        })
+
+    except Exception as error:
+        print("Error:", error)
+        conversation.pop()
+</pre>
+
+<div class="note">
+This example demonstrates a simple conversation-history pattern.
+SDK input formats can vary by provider and version. For larger applications,
+manage conversation length, privacy and token limits carefully.
+</div>
+</section>
+
+<section>
+<h2>13. Interactive API Request Builder</h2>
+
+<p>
+Practice understanding API requests by entering sample values below.
+This teaching tool builds a sample request. It does not send a real API
+request or require an API key.
+</p>
+
+<label>API Endpoint</label>
+<input id="endpoint" value="https://api.example.com/v1/messages">
+
+<label>HTTP Method</label>
+<select id="method">
+<option>POST</option>
+<option>GET</option>
+<option>PUT</option>
+<option>PATCH</option>
+<option>DELETE</option>
+</select>
+
+<label>Content Type</label>
+<select id="contentType">
+<option>application/json</option>
+<option>text/plain</option>
+</select>
+
+<label>Message</label>
+<textarea id="message" rows="3">Explain Artificial Intelligence to a beginner.</textarea>
+
+<button onclick="buildRequest()">Generate Request</button>
+
+<h3>Sample Request</h3>
+<pre id="requestOutput">Your request will appear here.</pre>
+</section>
+
+<section id="labs">
+<h2>14. Additional Practical Labs</h2>
+
+<h3>Lab 1: Public API Testing</h3>
+<p>Use Python requests to access a public demonstration API.</p>
+<pre>
+import requests
+
+url = "https://jsonplaceholder.typicode.com/posts/1"
+
+response = requests.get(url, timeout=15)
+
+print("Status:", response.status_code)
+print(response.json())
+</pre>
+
+<h3>Lab 2: Create a Weather API Application</h3>
+<ul>
+<li>Find a weather API provider.</li>
+<li>Create an account if required.</li>
+<li>Generate an API key.</li>
+<li>Send a city name to the API.</li>
+<li>Display the returned weather information.</li>
+<li>Handle invalid cities and connection errors.</li>
+</ul>
+
+<h3>Lab 3: AI Email Generator</h3>
+<ul>
+<li>Accept an email topic from the user.</li>
+<li>Send the topic to an AI API.</li>
+<li>Generate a professional email.</li>
+<li>Display the result in Python.</li>
+<li>Add a feature to select formal or friendly tone.</li>
+</ul>
+
+<h3>Lab 4: API Response Processing</h3>
+<ul>
+<li>Retrieve JSON data from a public API.</li>
+<li>Extract selected fields.</li>
+<li>Convert the data into a Python dictionary.</li>
+<li>Display the information in a readable format.</li>
+</ul>
+</section>
+
+<section id="project">
+<h2>15. Industry-Based Project: AI Customer Support Application</h2>
+<span class="tag">Final Module Project</span>
+
+<h3>Project Scenario</h3>
+<p>
+A company receives customer questions through its website. The company
+wants an AI-powered application that can understand questions and
+generate helpful responses.
+</p>
+
+<h3>Required Features</h3>
+<ol>
+<li>Accept a customer message.</li>
+<li>Connect to an AI API.</li>
+<li>Use a suitable system instruction.</li>
+<li>Generate a response.</li>
+<li>Display the response to the user.</li>
+<li>Handle missing API keys and API errors.</li>
+<li>Track request status and basic usage.</li>
+</ol>
+
+<h3>Sample System Prompt</h3>
+<pre>
+You are a customer support assistant for an online store.
+
+Your responsibilities:
+1. Answer general customer questions.
+2. Explain the store's services.
+3. Ask for missing information when needed.
+4. Be polite and professional.
+
+Rules:
+- Do not invent order status or delivery dates.
+- Do not reveal private customer information.
+- Do not claim that an action has been completed unless
+  the application confirms it.
+- Escalate complaints that require human assistance.
+</pre>
+
+<h3>Suggested Project Structure</h3>
+<pre>
+customer_support_ai/
+|
+|-- app.py
+|-- requirements.txt
+|-- .env
+|-- .gitignore
+|
+|-- prompts/
+|   |-- system_prompt.txt
+|
+|-- services/
+|   |-- ai_service.py
+|
+|-- utils/
+    |-- validation.py
+</pre>
+
+<h3>Required Deliverables</h3>
+<ul>
+<li>Working Python application.</li>
+<li>Successful AI API integration.</li>
+<li>Secure API key configuration.</li>
+<li>At least 10 test messages.</li>
+<li>Error handling.</li>
+<li>Project documentation.</li>
+</ul>
+
+<h3>Evaluation Criteria</h3>
+<table>
+<tr><th>Criteria</th><th>Marks</th></tr>
+<tr><td>API integration</td><td>20</td></tr>
+<tr><td>Python implementation</td><td>20</td></tr>
+<tr><td>Prompt quality</td><td>15</td></tr>
+<tr><td>Error handling</td><td>15</td></tr>
+<tr><td>Security practices</td><td>15</td></tr>
+<tr><td>Testing and documentation</td><td>15</td></tr>
+<tr><th>Total</th><th>100</th></tr>
+</table>
+</section>
+
+<section id="quiz">
+<h2>16. Module 4 Knowledge Assessment</h2>
+<p>Select one answer for each question and submit the quiz.</p>
+
+<div id="quizQuestions"></div>
+<button onclick="checkQuiz()">Submit Quiz</button>
+<button onclick="resetQuiz()" style="background:#555">Reset Quiz</button>
+<div class="result" id="quizResult"></div>
+</section>
+
+<section>
+<h2>17. Six-Session Teaching Plan</h2>
+<table>
+<tr><th>Session</th><th>Topics</th><th>Duration</th></tr>
+<tr><td>1</td><td>API fundamentals and REST APIs</td><td>2 Hours</td></tr>
+<tr><td>2</td><td>HTTP methods, endpoints, headers and JSON</td><td>2 Hours</td></tr>
+<tr><td>3</td><td>API keys, authentication and Python requests</td><td>2 Hours</td></tr>
+<tr><td>4</td><td>AI API integration using Python SDKs</td><td>2 Hours</td></tr>
+<tr><td>5</td><td>Response processing, errors, cost and latency</td><td>2 Hours</td></tr>
+<tr><td>6</td><td>Practical application development and assessment</td><td>2 Hours</td></tr>
+</table>
+</section>
+
+<section>
+<h2>18. Key Takeaways</h2>
+<ul>
+<li>API stands for Application Programming Interface.</li>
+<li>REST APIs commonly use HTTP methods.</li>
+<li>JSON is widely used for exchanging structured information.</li>
+<li>API keys provide authentication for many services.</li>
+<li>Python can communicate with AI APIs using requests and SDKs.</li>
+<li>AI applications send prompts and process model responses.</li>
+<li>Security, validation and error handling are essential.</li>
+<li>Cost, latency and rate limits matter in production applications.</li>
+</ul>
+</section>
+
+<section>
+<h2>19. What Comes Next?</h2>
+<h3>Module 5: AI Agents and Tool Calling</h3>
+<p>
+In the next module, students will learn how AI models can interact with
+external tools, retrieve information and perform tasks through controlled
+software workflows.
+</p>
+<ul>
+<li>What are AI agents?</li>
+<li>LLMs versus AI agents.</li>
+<li>Function calling and tool calling.</li>
+<li>Connecting AI models to external tools.</li>
+<li>Agent workflows and decision-making.</li>
+<li>Building a basic AI agent.</li>
+</ul>
+</section>
+
+</div>
+
+<footer>
+<div class="brand">ANDROMIND INSTITUTE</div>
+<p>Where Ideas Become the Future</p>
+<p>AI | Robotics | Drone Technology | Computer Vision | Automation</p>
+<strong>Learn Today. Build Tomorrow.</strong>
+</footer>
+
+<script>
+function buildRequest(){
+  const endpoint=document.getElementById("endpoint").value.trim();
+  const method=document.getElementById("method").value;
+  const contentType=document.getElementById("contentType").value;
+  const message=document.getElementById("message").value;
+
+  if(!endpoint){
+    alert("Please enter an endpoint.");
+    return;
+  }
+
+  const request={
+    method:method,
+    url:endpoint,
+    headers:{
+      "Content-Type":contentType
+    }
+  };
+
+  if(["POST","PUT","PATCH"].includes(method)){
+    request.body={
+      message:message
+    };
+  }
+
+  document.getElementById("requestOutput").textContent=
+    JSON.stringify(request,null,2);
+}
+
+const questions=[
+{
+q:"What does API stand for?",
+a:["Artificial Programming Input","Application Programming Interface","Automated Python Integration","Application Processing Internet"],
+c:1,
+e:"API means Application Programming Interface."
+},
+{
+q:"What is the main purpose of an API?",
+a:["To connect software systems","To increase screen brightness","To format a hard drive","To install an operating system"],
+c:0,
+e:"APIs allow different software systems to communicate."
+},
+{
+q:"Which HTTP method is commonly used to send data?",
+a:["GET","DELETE","POST","HEAD"],
+c:2,
+e:"POST is commonly used to submit data to an API."
+},
+{
+q:"What is an API endpoint?",
+a:["A programming language","A URL for an API operation","A computer processor","A database password"],
+c:1,
+e:"An endpoint is a specific URL for an API resource or operation."
+},
+{
+q:"What does JSON stand for?",
+a:["Java Standard Object Network","JavaScript Object Notation","Joint System Output Network","Java Software Open Node"],
+c:1,
+e:"JSON means JavaScript Object Notation."
+},
+{
+q:"Which Python library can make HTTP requests?",
+a:["requests","random","math","turtle"],
+c:0,
+e:"The requests library is widely used for HTTP communication."
+},
+{
+q:"What is an API key?",
+a:["A keyboard key","An authentication credential","A Python variable","A database table"],
+c:1,
+e:"An API key is a credential used to authenticate requests."
+},
+{
+q:"What does HTTP 401 generally indicate?",
+a:["Success","Not found","Authentication problem","Server created a resource"],
+c:2,
+e:"401 indicates that authentication is required or invalid."
+},
+{
+q:"What does HTTP 429 generally indicate?",
+a:["Rate limit or quota exceeded","Successful response","File deleted","Resource created"],
+c:0,
+e:"429 commonly indicates rate limiting or quota exhaustion."
+},
+{
+q:"Where should API secrets be stored?",
+a:["Public website code","GitHub repository","Secure environment variables or secret manager","Public social media post"],
+c:2,
+e:"Keep secrets out of public code and use secure secret storage."
+},
+{
+q:"What does latency mean?",
+a:["The time taken to receive a response","The cost of a computer","The number of Python files","The size of a keyboard"],
+c:0,
+e:"Latency is the time between sending a request and receiving a response."
+},
+{
+q:"What does response.json() commonly do in Python requests?",
+a:["Deletes JSON","Parses JSON response data","Creates an API key","Changes the HTTP method"],
+c:1,
+e:"response.json() parses a JSON response into Python data."
+},
+{
+q:"What is the purpose of a timeout?",
+a:["To wait forever","To limit how long a request can wait","To delete the response","To change the API key"],
+c:1,
+e:"Timeouts prevent requests from waiting indefinitely."
+},
+{
+q:"What is an SDK?",
+a:["Software Development Kit","Secure Database Key","System Data Keyboard","Standard Development Kernel"],
+c:0,
+e:"An SDK provides tools and libraries for software development."
+},
+{
+q:"What should an AI application do before displaying important generated data?",
+a:["Trust every answer","Validate and process the response","Publish the API key","Ignore all errors"],
+c:1,
+e:"Important outputs should be validated and handled safely."
+}
+];
+
+function renderQuiz(){
+  const root=document.getElementById("quizQuestions");
+  root.innerHTML="";
+
+  questions.forEach((q,i)=>{
+    const div=document.createElement("div");
+    div.style.padding="15px";
+    div.style.borderBottom="1px solid #ddd";
+
+    const title=document.createElement("p");
+    const strong=document.createElement("strong");
+    strong.textContent=(i+1)+". "+q.q;
+    title.appendChild(strong);
+    div.appendChild(title);
+
+    q.a.forEach((answer,j)=>{
+      const label=document.createElement("label");
+      label.style.display="block";
+
+      const input=document.createElement("input");
+      input.type="radio";
+      input.name="question"+i;
+      input.value=j;
+
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(" "+answer));
+      div.appendChild(label);
+    });
+
+    const feedback=document.createElement("p");
+    feedback.id="feedback"+i;
+    div.appendChild(feedback);
+    root.appendChild(div);
+  });
+}
+
+function checkQuiz(){
+  let score=0;
+  let unanswered=0;
+
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(
+      'input[name="question'+i+'"]:checked'
+    );
+    const feedback=document.getElementById("feedback"+i);
+
+    if(!selected){
+      unanswered++;
+      feedback.textContent="Not answered.";
+      feedback.style.color="#b36b00";
+    }else if(Number(selected.value)===q.c){
+      score++;
+      feedback.textContent="Correct! "+q.e;
+      feedback.style.color="green";
+    }else{
+      feedback.textContent="Incorrect. "+q.e;
+      feedback.style.color="#c62828";
+    }
+  });
+
+  document.getElementById("quizResult").textContent=
+    "Your score: "+score+" / "+questions.length+
+    ". Unanswered: "+unanswered;
+}
+
+function resetQuiz(){
+  document.querySelectorAll('#quizQuestions input[type="radio"]')
+    .forEach(input=>input.checked=false);
+
+  document.querySelectorAll('[id^="feedback"]')
+    .forEach(item=>item.textContent="");
+
+  document.getElementById("quizResult").textContent="";
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>

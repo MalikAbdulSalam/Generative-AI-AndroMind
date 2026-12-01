@@ -1,0 +1,1341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generative AI - Module 1 | AndroMind Institute</title>
+
+<style>
+:root {
+    --primary: #e53935;
+    --dark: #171717;
+    --light: #f5f6fa;
+    --text: #333;
+    --border: #ddd;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--primary);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    color: #ddd;
+}
+
+.logo {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 25px;
+}
+
+nav {
+    background: #252525;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #0000000d;
+}
+
+h2 {
+    color: var(--primary);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #222;
+    margin-top: 25px;
+}
+
+p, li {
+    font-size: 16px;
+}
+
+.highlight {
+    background: #fff0ef;
+    padding: 15px;
+    border-left: 5px solid var(--primary);
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.flow-box {
+    background: #fff0ef;
+    border: 1px solid var(--primary);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    width: 90%;
+    max-width: 550px;
+}
+
+.arrow {
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.comparison {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.comparison div {
+    flex: 1;
+    min-width: 220px;
+    padding: 15px;
+    background: #f7f7f7;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--dark);
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f7f7f7;
+}
+
+.module-tag {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.tool {
+    background: #f7f7f7;
+    padding: 15px;
+    border-radius: 8px;
+    border-top: 3px solid var(--primary);
+}
+
+.question {
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #c62828;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+footer span {
+    color: var(--primary);
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        position: static;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+
+@media print {
+    nav, button {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    section {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ANDROMIND INSTITUTE</div>
+    <h1>Generative Artificial Intelligence</h1>
+    <p>Module 1: Introduction to Generative AI</p>
+    <span class="module-tag">Beginner Level</span>
+    <p>Where Ideas Become the Future</p>
+</header>
+
+<nav>
+    <a href="#objective">Objectives</a>
+    <a href="#lecture1">AI</a>
+    <a href="#lecture2">ML & DL</a>
+    <a href="#lecture3">Generative AI</a>
+    <a href="#lecture4">Comparison</a>
+    <a href="#lecture5">Applications</a>
+    <a href="#tools">Tools</a>
+    <a href="#limitations">Limitations</a>
+    <a href="#practical">Practical</a>
+    <a href="#assignment">Assignment</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="container">
+
+<!-- OBJECTIVES -->
+
+<section id="objective">
+    <h2>Module Overview</h2>
+
+    <p>
+        This module introduces students to Artificial Intelligence,
+        Machine Learning, Deep Learning and Generative AI.
+        Students will learn how AI systems work, understand the
+        differences between different AI technologies and explore
+        real-world applications.
+    </p>
+
+    <h3>Learning Objectives</h3>
+
+    <ul>
+        <li>Understand the concept of Artificial Intelligence.</li>
+        <li>Understand Machine Learning and Deep Learning.</li>
+        <li>Learn what Generative AI is.</li>
+        <li>Understand Traditional AI vs Generative AI.</li>
+        <li>Explore Generative AI tools and platforms.</li>
+        <li>Identify real-world applications of Generative AI.</li>
+        <li>Understand limitations and challenges of AI.</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Module Duration:</strong> 8 hours (4 sessions)
+        <br>
+        <strong>Level:</strong> Beginner
+        <br>
+        <strong>Institute:</strong> AndroMind Institute
+    </div>
+</section>
+
+<!-- LECTURE 1 -->
+
+<section id="lecture1">
+    <h2>Lecture 1: What is Artificial Intelligence?</h2>
+
+    <h3>1. Definition of Artificial Intelligence</h3>
+
+    <p>
+        Artificial Intelligence (AI) is a branch of computer science
+        that focuses on developing machines and computer systems
+        capable of performing tasks that normally require human
+        intelligence.
+    </p>
+
+    <p>These tasks include:</p>
+
+    <ul>
+        <li>Learning from experience.</li>
+        <li>Understanding human language.</li>
+        <li>Recognizing images and objects.</li>
+        <li>Solving problems.</li>
+        <li>Making decisions.</li>
+        <li>Understanding speech.</li>
+        <li>Predicting future outcomes.</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Simple Example:</strong>
+        <p>
+            Imagine a computer system that can recognize whether an
+            image contains a cat or a dog.
+        </p>
+        <p>
+            An AI system can learn patterns from thousands of cat
+            and dog images and use that knowledge to classify new images.
+        </p>
+    </div>
+
+    <h3>2. Examples of AI in Daily Life</h3>
+
+    <table>
+        <tr>
+            <th>Application</th>
+            <th>How AI is Used</th>
+        </tr>
+        <tr>
+            <td>Google Maps</td>
+            <td>Traffic prediction and route optimization.</td>
+        </tr>
+        <tr>
+            <td>YouTube</td>
+            <td>Video recommendations.</td>
+        </tr>
+        <tr>
+            <td>Face Unlock</td>
+            <td>Facial recognition.</td>
+        </tr>
+        <tr>
+            <td>Siri / Google Assistant</td>
+            <td>Voice recognition and understanding.</td>
+        </tr>
+        <tr>
+            <td>Banking</td>
+            <td>Fraud detection.</td>
+        </tr>
+        <tr>
+            <td>Self-driving Cars</td>
+            <td>Object detection and decision-making.</td>
+        </tr>
+        <tr>
+            <td>ChatGPT</td>
+            <td>Understanding and generating language.</td>
+        </tr>
+    </table>
+
+    <h3>3. How Does AI Work?</h3>
+
+    <div class="flow">
+        <div class="flow-box">
+            <strong>1. Data Collection</strong>
+            <p>Collect images, text, audio or numerical data.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>2. Data Processing</strong>
+            <p>Clean and prepare the collected data.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>3. Model Training</strong>
+            <p>Train an AI model to learn patterns.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>4. Prediction / Inference</strong>
+            <p>Use the trained model on new input.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>5. Output</strong>
+            <p>Generate a prediction, classification or response.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <strong>Important:</strong>
+        This is a simplified workflow. Some AI systems use
+        pre-trained models instead of training a new model from scratch.
+    </div>
+</section>
+
+<!-- LECTURE 2 -->
+
+<section id="lecture2">
+    <h2>Lecture 2: AI vs Machine Learning vs Deep Learning</h2>
+
+    <p>
+        Artificial Intelligence, Machine Learning and Deep Learning
+        are related technologies, but they do not mean the same thing.
+    </p>
+
+    <h3>1. Artificial Intelligence (AI)</h3>
+
+    <p>
+        AI is the broad field of creating intelligent machines
+        that can perform tasks requiring human-like intelligence.
+    </p>
+
+    <strong>Example:</strong>
+    <p>A robot that can navigate a room and avoid obstacles.</p>
+
+    <h3>2. Machine Learning (ML)</h3>
+
+    <p>
+        Machine Learning is a subset of AI that enables computers
+        to learn patterns from data and make predictions or decisions
+        without being explicitly programmed for every situation.
+    </p>
+
+    <div class="highlight">
+        <strong>Example: Email Spam Detection</strong>
+        <p>
+            We provide an ML model with thousands of emails labeled
+            as Spam or Not Spam.
+        </p>
+        <p>
+            The model learns patterns such as suspicious words,
+            links and sender behavior. It then predicts whether
+            a new email is spam.
+        </p>
+    </div>
+
+    <h3>Common Machine Learning Algorithms</h3>
+
+    <ul>
+        <li>Linear Regression</li>
+        <li>Logistic Regression</li>
+        <li>Decision Trees</li>
+        <li>Random Forest</li>
+        <li>Support Vector Machines (SVM)</li>
+        <li>K-Nearest Neighbors (KNN)</li>
+        <li>K-Means Clustering</li>
+    </ul>
+
+    <h3>3. Deep Learning (DL)</h3>
+
+    <p>
+        Deep Learning is a subset of Machine Learning that uses
+        artificial neural networks with multiple layers to learn
+        complex patterns from large amounts of data.
+    </p>
+
+    <strong>Examples:</strong>
+
+    <ul>
+        <li>Face recognition.</li>
+        <li>Speech recognition.</li>
+        <li>Self-driving vehicles.</li>
+        <li>Medical image analysis.</li>
+        <li>Object detection.</li>
+    </ul>
+
+    <h3>Popular Deep Learning Architectures</h3>
+
+    <ul>
+        <li>Artificial Neural Networks (ANN)</li>
+        <li>Convolutional Neural Networks (CNN)</li>
+        <li>Recurrent Neural Networks (RNN)</li>
+        <li>Long Short-Term Memory (LSTM)</li>
+        <li>Transformers</li>
+    </ul>
+
+    <h3>4. Relationship Between AI, ML and DL</h3>
+
+    <div class="flow">
+        <div class="flow-box" style="background:#ffe4e4">
+            <strong>Artificial Intelligence (AI)</strong>
+            <div class="flow-box">
+                <strong>Machine Learning (ML)</strong>
+                <div class="flow-box">
+                    <strong>Deep Learning (DL)</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <strong>Remember:</strong>
+        <ul>
+            <li>AI is the largest field.</li>
+            <li>ML is a subset of AI.</li>
+            <li>DL is a subset of ML.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- LECTURE 3 -->
+
+<section id="lecture3">
+    <h2>Lecture 3: What is Generative AI?</h2>
+
+    <h3>1. Definition</h3>
+
+    <p>
+        Generative AI is a branch of Artificial Intelligence that
+        learns patterns and structures from existing data and uses
+        that knowledge to generate new content.
+    </p>
+
+    <h3>Generative AI Can Create:</h3>
+
+    <ul>
+        <li>Text</li>
+        <li>Images</li>
+        <li>Videos</li>
+        <li>Audio</li>
+        <li>Music</li>
+        <li>Computer code</li>
+        <li>3D models</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Simple Example:</strong>
+        <p>
+            You give ChatGPT the following prompt:
+        </p>
+        <p>
+            "Write a professional email requesting a job interview."
+        </p>
+        <p>
+            ChatGPT processes your instruction and generates a new email.
+            This is an example of Generative AI.
+        </p>
+    </div>
+
+    <h3>2. Types of Generative AI</h3>
+
+    <div class="tool-grid">
+
+        <div class="tool">
+            <h3>Text Generation</h3>
+            <p>
+                Creates articles, emails, reports, summaries and answers.
+            </p>
+            <strong>Examples:</strong>
+            <p>ChatGPT, Claude, Gemini.</p>
+        </div>
+
+        <div class="tool">
+            <h3>Image Generation</h3>
+            <p>
+                Creates images from text prompts.
+            </p>
+            <strong>Examples:</strong>
+            <p>DALL·E, Midjourney, Stable Diffusion.</p>
+        </div>
+
+        <div class="tool">
+            <h3>Video Generation</h3>
+            <p>
+                Generates videos from text or image inputs.
+            </p>
+            <strong>Examples:</strong>
+            <p>Sora, Runway.</p>
+        </div>
+
+        <div class="tool">
+            <h3>Audio Generation</h3>
+            <p>
+                Generates speech, voices and music.
+            </p>
+            <strong>Examples:</strong>
+            <p>ElevenLabs, Suno.</p>
+        </div>
+
+        <div class="tool">
+            <h3>Code Generation</h3>
+            <p>
+                Generates programming code and assists with debugging.
+            </p>
+            <strong>Examples:</strong>
+            <p>GitHub Copilot, ChatGPT.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- LECTURE 4 -->
+
+<section id="lecture4">
+    <h2>Lecture 4: Generative AI vs Traditional AI</h2>
+
+    <p>
+        Not every AI application is Generative AI.
+        Traditional AI and Generative AI have different purposes.
+    </p>
+
+    <div class="comparison">
+
+        <div>
+            <h3>Traditional AI</h3>
+            <ul>
+                <li>Analyzes existing data.</li>
+                <li>Classifies information.</li>
+                <li>Makes predictions.</li>
+                <li>Detects spam emails.</li>
+                <li>Identifies objects in images.</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Generative AI</h3>
+            <ul>
+                <li>Generates new content.</li>
+                <li>Creates information.</li>
+                <li>Produces text and images.</li>
+                <li>Writes emails.</li>
+                <li>Creates new images.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <h3>Practical Example: Customer Support</h3>
+
+    <strong>Traditional AI System:</strong>
+
+    <ul>
+        <li>Identifies the customer's query.</li>
+        <li>Classifies the query into a category.</li>
+        <li>Predicts whether it is a complaint.</li>
+        <li>Routes it to the appropriate department.</li>
+    </ul>
+
+    <strong>Generative AI System:</strong>
+
+    <ul>
+        <li>Understands the customer's question.</li>
+        <li>Generates a human-like response.</li>
+        <li>Explains company policies.</li>
+        <li>Summarizes complaints.</li>
+        <li>Drafts personalized emails.</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Combined AI System:</strong>
+        A company can use both technologies together.
+        Traditional ML can classify a complaint, while an LLM
+        can generate a helpful response.
+    </div>
+</section>
+
+<!-- LECTURE 5 -->
+
+<section id="lecture5">
+    <h2>Lecture 5: Real-World Applications of Generative AI</h2>
+
+    <h3>1. Education</h3>
+    <ul>
+        <li>AI tutors.</li>
+        <li>Automatic assignment generation.</li>
+        <li>Personalized learning.</li>
+        <li>Question-answering systems.</li>
+        <li>Lecture summarization.</li>
+    </ul>
+
+    <h3>2. Healthcare</h3>
+    <ul>
+        <li>Medical report summarization.</li>
+        <li>Clinical documentation assistance.</li>
+        <li>Healthcare information assistants.</li>
+        <li>Medical research support.</li>
+    </ul>
+    <p>
+        AI-generated healthcare information requires appropriate
+        professional verification.
+    </p>
+
+    <h3>3. Software Development</h3>
+    <ul>
+        <li>Code generation.</li>
+        <li>Debugging assistance.</li>
+        <li>Documentation generation.</li>
+        <li>Software testing.</li>
+        <li>Programming assistants.</li>
+    </ul>
+
+    <h3>4. Business and Marketing</h3>
+    <ul>
+        <li>Social media content.</li>
+        <li>Marketing campaigns.</li>
+        <li>Product descriptions.</li>
+        <li>Customer support chatbots.</li>
+        <li>Business report generation.</li>
+    </ul>
+
+    <h3>5. Robotics and Drones</h3>
+    <ul>
+        <li>Voice-controlled robots.</li>
+        <li>Natural language robot interaction.</li>
+        <li>AI-powered mission planning.</li>
+        <li>Drone image understanding.</li>
+        <li>Intelligent autonomous systems.</li>
+    </ul>
+
+    <h3>6. Agriculture</h3>
+    <ul>
+        <li>Agricultural information assistants.</li>
+        <li>Crop disease information.</li>
+        <li>Farming report generation.</li>
+        <li>AI-powered agricultural advisory systems.</li>
+    </ul>
+</section>
+
+<!-- LECTURE 6 -->
+
+<section id="tools">
+    <h2>Lecture 6: Introduction to Generative AI Platforms</h2>
+
+    <p>
+        Students should become familiar with the following
+        AI platforms and understand their main purposes.
+    </p>
+
+    <table>
+        <tr>
+            <th>Platform</th>
+            <th>Main Purpose</th>
+        </tr>
+        <tr>
+            <td>ChatGPT</td>
+            <td>Text, reasoning, coding and image generation.</td>
+        </tr>
+        <tr>
+            <td>Google Gemini</td>
+            <td>Multimodal AI and reasoning.</td>
+        </tr>
+        <tr>
+            <td>Claude</td>
+            <td>Text, documents and coding.</td>
+        </tr>
+        <tr>
+            <td>Microsoft Copilot</td>
+            <td>Productivity and assistance.</td>
+        </tr>
+        <tr>
+            <td>Midjourney</td>
+            <td>Image generation.</td>
+        </tr>
+        <tr>
+            <td>ElevenLabs</td>
+            <td>Voice generation.</td>
+        </tr>
+        <tr>
+            <td>Runway</td>
+            <td>Video generation.</td>
+        </tr>
+        <tr>
+            <td>Hugging Face</td>
+            <td>Open-source AI models and tools.</td>
+        </tr>
+    </table>
+
+    <div class="highlight">
+        <strong>Important:</strong>
+        These are AI-powered products and platforms.
+        They are not all the underlying AI models themselves.
+    </div>
+</section>
+
+<!-- LECTURE 7 -->
+
+<section id="limitations">
+    <h2>Lecture 7: Limitations and Challenges of Generative AI</h2>
+
+    <p>
+        Generative AI is powerful, but it is not perfect.
+        Students must understand its limitations.
+    </p>
+
+    <h3>1. Hallucination</h3>
+    <p>
+        AI may generate incorrect information and present it confidently.
+    </p>
+
+    <h3>2. Bias</h3>
+    <p>
+        Models can produce biased outputs based on their training data.
+    </p>
+
+    <h3>3. Privacy</h3>
+    <p>
+        Sensitive information should not be shared carelessly.
+    </p>
+
+    <h3>4. Accuracy</h3>
+    <p>
+        Generated answers require verification.
+    </p>
+
+    <h3>5. Copyright</h3>
+    <p>
+        Generated content may raise intellectual property concerns.
+    </p>
+
+    <h3>6. Cost</h3>
+    <p>
+        Some AI APIs and models require payment.
+    </p>
+
+    <h3>7. Latency</h3>
+    <p>
+        Generating responses can take time.
+    </p>
+
+    <h3>8. Security</h3>
+    <p>
+        AI applications can be vulnerable to prompt injection
+        and other attacks.
+    </p>
+</section>
+
+<!-- PRACTICAL -->
+
+<section id="practical">
+    <h2>Practical Lab Activities</h2>
+
+    <h3>Lab 1: Explore ChatGPT</h3>
+
+    <p>Students must perform these activities:</p>
+
+    <ol>
+        <li>Ask ChatGPT to explain Artificial Intelligence.</li>
+        <li>Generate a professional email.</li>
+        <li>Generate a Python program.</li>
+        <li>Summarize a long paragraph.</li>
+        <li>Translate English into Urdu.</li>
+        <li>Ask ChatGPT to create a 7-day study plan.</li>
+    </ol>
+
+    <h3>Lab 2: Explore Different Generative AI Tools</h3>
+
+    <ul>
+        <li>ChatGPT – Generate text.</li>
+        <li>Gemini – Ask questions and analyze information.</li>
+        <li>Claude – Analyze documents.</li>
+        <li>Microsoft Copilot – Productivity tasks.</li>
+        <li>Image generation tool – Generate an image from a prompt.</li>
+    </ul>
+
+    <h3>Lab 3: Identify AI Applications</h3>
+
+    <p>
+        Students must identify whether the following scenarios
+        represent Traditional AI, Generative AI or both.
+    </p>
+
+    <ol>
+        <li>Detecting whether an email is spam.</li>
+        <li>Generating a story.</li>
+        <li>Recognizing a person in an image.</li>
+        <li>Creating a marketing poster.</li>
+        <li>Generating Python code.</li>
+        <li>Predicting house prices.</li>
+        <li>Creating a voice assistant.</li>
+    </ol>
+</section>
+
+<!-- ASSIGNMENT -->
+
+<section id="assignment">
+    <h2>Module 1: Student Assignment</h2>
+
+    <h3>Project: AI in Our Daily Lives</h3>
+
+    <p>
+        Students must prepare a short report covering the
+        following questions:
+    </p>
+
+    <ol>
+        <li>Define Artificial Intelligence.</li>
+        <li>Explain Machine Learning and Deep Learning.</li>
+        <li>Explain Generative AI.</li>
+        <li>Differentiate Traditional AI and Generative AI.</li>
+        <li>Identify 10 real-world applications of AI.</li>
+        <li>Identify 5 Generative AI tools and explain their uses.</li>
+        <li>Explain 5 limitations of Generative AI.</li>
+    </ol>
+
+    <div class="highlight">
+        <strong>Practical Requirement:</strong>
+        <p>
+            Use any two Generative AI tools and complete three
+            different tasks with each tool.
+        </p>
+        <p>
+            Include screenshots of the results in your report.
+        </p>
+    </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+    <h2>Module 1: Assessment Quiz</h2>
+
+    <p>
+        Test your knowledge. Select one correct answer for each
+        question and click Submit Quiz.
+    </p>
+
+    <form id="quizForm">
+
+        <div id="questions"></div>
+
+        <button type="button" onclick="submitQuiz()">
+            Submit Quiz
+        </button>
+
+        <button type="button" onclick="resetQuiz()">
+            Try Again
+        </button>
+
+    </form>
+
+    <div id="result"></div>
+</section>
+
+<!-- SCHEDULE -->
+
+<section id="schedule">
+    <h2>Instructor's Teaching Schedule</h2>
+
+    <p>
+        Recommended division of Module 1 into four classroom sessions.
+    </p>
+
+    <table>
+        <tr>
+            <th>Session</th>
+            <th>Topics</th>
+            <th>Duration</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Introduction to AI, ML and DL</td>
+            <td>2 Hours</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Introduction to Generative AI</td>
+            <td>2 Hours</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Applications, Tools and Limitations</td>
+            <td>2 Hours</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Practical Labs, Assignment and Quiz</td>
+            <td>2 Hours</td>
+        </tr>
+        <tr>
+            <th colspan="2">Total Duration</th>
+            <th>8 Hours</th>
+        </tr>
+    </table>
+</section>
+
+<!-- OUTCOMES -->
+
+<section id="outcomes">
+    <h2>Module Completion: Expected Learning Outcomes</h2>
+
+    <p>
+        By the end of Module 1, students should be able to:
+    </p>
+
+    <ul>
+        <li>Explain what Artificial Intelligence is.</li>
+        <li>Understand how AI systems work.</li>
+        <li>Differentiate AI, ML and DL.</li>
+        <li>Explain what Generative AI is.</li>
+        <li>Understand how Generative AI creates content.</li>
+        <li>Identify Generative AI applications in industries.</li>
+        <li>Identify popular Generative AI platforms.</li>
+        <li>Explain the limitations of Generative AI.</li>
+    </ul>
+
+    <div class="highlight">
+        <h3>Instructor's Teaching Strategy</h3>
+
+        <p>
+            Do not teach students only how to use ChatGPT or Gemini.
+            Teach them how Generative AI works and how to build
+            Generative AI applications using Python, APIs, LLMs,
+            RAG and AI Agents in upcoming modules.
+        </p>
+
+        <p>
+            Make students understand the concepts first,
+            demonstrate real tools second, and introduce
+            programming in the upcoming modules.
+        </p>
+
+        <strong>
+            Every student should eventually build working
+            Generative AI projects.
+        </strong>
+    </div>
+</section>
+
+<!-- NEXT MODULE -->
+
+<section>
+    <h2>Coming Next: Module 2</h2>
+
+    <h3>Large Language Models (LLMs)</h3>
+
+    <ul>
+        <li>What are Large Language Models?</li>
+        <li>How do LLMs work?</li>
+        <li>Introduction to GPT architecture.</li>
+        <li>Tokenization.</li>
+        <li>Embeddings.</li>
+        <li>Transformers architecture.</li>
+        <li>Attention mechanism.</li>
+        <li>Context window.</li>
+        <li>Parameters and model size.</li>
+        <li>Temperature and Top-P.</li>
+        <li>Hallucinations in LLMs.</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Learning Journey:</strong>
+        <p>
+            From understanding Artificial Intelligence
+            to building real-world Generative AI applications.
+        </p>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <div class="logo">ANDROMIND</div>
+    <p>Where Ideas Become the Future</p>
+    <p>AI | Robotics | Drone Technology | Computer Vision | Automation</p>
+    <p>AndroMind Institute</p>
+    <span>Learn Today. Build Tomorrow.</span>
+</footer>
+
+<script>
+
+const quiz = [
+
+{
+q: "What is Artificial Intelligence?",
+o: [
+"A programming language",
+"Technology that enables machines to perform intelligent tasks",
+"A computer hardware component",
+"An operating system"
+],
+a: 1,
+e: "AI enables machines to perform tasks that normally require human intelligence."
+},
+
+{
+q: "Which is a subset of AI?",
+o: ["Machine Learning", "Microsoft Word", "HTML", "Networking"],
+a: 0,
+e: "Machine Learning is a subset of Artificial Intelligence."
+},
+
+{
+q: "Deep Learning is based on:",
+o: ["Databases", "Neural Networks", "Spreadsheets", "Operating Systems"],
+a: 1,
+e: "Deep Learning uses neural networks with multiple layers."
+},
+
+{
+q: "Which technology generates new content?",
+o: ["Traditional databases", "Generative AI", "File systems", "Computer networks"],
+a: 1,
+e: "Generative AI creates new content such as text, images and audio."
+},
+
+{
+q: "Which is an example of image generation?",
+o: ["Midjourney", "Excel", "Windows", "MySQL"],
+a: 0,
+e: "Midjourney generates images from prompts."
+},
+
+{
+q: "What is an AI hallucination?",
+o: [
+"A computer crash",
+"An incorrect AI-generated response",
+"A hardware failure",
+"A network error"
+],
+a: 1,
+e: "A hallucination is fabricated or incorrect information generated by AI."
+},
+
+{
+q: "Which is an example of traditional AI?",
+o: [
+"Generating a poem",
+"Creating a video",
+"Spam detection",
+"Writing a story"
+],
+a: 2,
+e: "Spam detection is a classification task."
+},
+
+{
+q: "Which tool is used for voice generation?",
+o: ["ElevenLabs", "QGIS", "Git", "Excel"],
+a: 0,
+e: "ElevenLabs provides AI voice generation."
+},
+
+{
+q: "Which field is a subset of Machine Learning?",
+o: ["Deep Learning", "Web Development", "Cybersecurity", "Networking"],
+a: 0,
+e: "Deep Learning is a subset of Machine Learning."
+},
+
+{
+q: "Can Generative AI always provide correct answers?",
+o: ["Yes", "No"],
+a: 1,
+e: "AI can hallucinate, so generated information must be verified."
+}
+
+];
+
+const questionsDiv = document.getElementById("questions");
+
+function loadQuiz() {
+
+    questionsDiv.innerHTML = "";
+
+    quiz.forEach((q, i) => {
+
+        let html = `
+            <div class="question">
+                <strong>${i + 1}. ${q.q}</strong>
+        `;
+
+        q.o.forEach((option, j) => {
+
+            html += `
+                <label>
+                    <input type="radio" name="q${i}" value="${j}">
+                    ${option}
+                </label>
+            `;
+
+        });
+
+        html += `</div>`;
+
+        questionsDiv.innerHTML += html;
+
+    });
+
+}
+
+function submitQuiz() {
+
+    let score = 0;
+    let unanswered = [];
+
+    quiz.forEach((q, i) => {
+
+        let selected = document.querySelector(
+            `input[name="q${i}"]:checked`
+        );
+
+        if (!selected) {
+            unanswered.push(i + 1);
+            return;
+        }
+
+        if (Number(selected.value) === q.a) {
+            score++;
+        }
+
+    });
+
+    if (unanswered.length > 0) {
+
+        alert(
+            "Please answer all questions. Missing: " +
+            unanswered.join(", ")
+        );
+
+        return;
+
+    }
+
+    let result = document.getElementById("result");
+
+    let percentage = (score / quiz.length) * 100;
+
+    result.style.background = "#fff0ef";
+
+    result.innerHTML = `
+        <h3>Quiz Result</h3>
+        <h2>${score} / ${quiz.length}</h2>
+        <p>Percentage: ${percentage}%</p>
+        <p>
+            ${
+                percentage >= 80
+                ? "Excellent work! You have a strong understanding of Module 1."
+                : percentage >= 50
+                ? "Good effort! Review the topics and try again."
+                : "Keep learning! Study the notes and retake the quiz."
+            }
+        </p>
+
+        <hr>
+
+        <h3>Answer Explanations</h3>
+
+        ${quiz.map((q, i) => {
+
+            let selected = document.querySelector(
+                `input[name="q${i}"]:checked`
+            );
+
+            let correct = Number(selected.value) === q.a;
+
+            return `
+                <p>
+                    <strong>${i + 1}. ${q.q}</strong><br>
+                    ${correct ? "Correct" : "Incorrect"}<br>
+                    Correct Answer: ${q.o[q.a]}<br>
+                    Explanation: ${q.e}
+                </p>
+            `;
+
+        }).join("")}
+    `;
+
+    result.scrollIntoView({behavior: "smooth"});
+
+}
+
+function resetQuiz() {
+
+    document.getElementById("quizForm").reset();
+
+    document.getElementById("result").innerHTML = "";
+
+    loadQuiz();
+
+}
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>

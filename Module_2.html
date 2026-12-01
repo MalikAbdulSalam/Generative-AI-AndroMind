@@ -1,0 +1,2380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generative AI - Module 2 | AndroMind Institute</title>
+
+<style>
+:root {
+    --primary: #e53935;
+    --dark: #171717;
+    --light: #f5f6fa;
+    --text: #333;
+    --border: #ddd;
+    --secondary: #555;
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--primary);
+}
+
+header h1 {
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+header p {
+    color: #ddd;
+}
+
+.logo {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 26px;
+}
+
+nav {
+    background: #252525;
+    padding: 12px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 6px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #0000000d;
+}
+
+h2 {
+    color: var(--primary);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #222;
+    margin-top: 25px;
+}
+
+p, li {
+    font-size: 16px;
+}
+
+.highlight {
+    background: #fff0ef;
+    padding: 15px;
+    border-left: 5px solid var(--primary);
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.flow-box {
+    background: #fff0ef;
+    border: 1px solid var(--primary);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+.arrow {
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card {
+    background: #f7f7f7;
+    padding: 15px;
+    border-radius: 8px;
+    border-top: 3px solid var(--primary);
+}
+
+.comparison {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.comparison div {
+    flex: 1;
+    min-width: 220px;
+    background: #f7f7f7;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--dark);
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f7f7f7;
+}
+
+pre, code {
+    font-family: Consolas, monospace;
+}
+
+pre {
+    background: #202124;
+    color: #f1f1f1;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.question {
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover {
+    background: #c62828;
+}
+
+input[type="radio"] {
+    accent-color: var(--primary);
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+footer span {
+    color: var(--primary);
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        position: static;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+
+@media print {
+    nav, button {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    section {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ANDROMIND INSTITUTE</div>
+    <h1>Generative Artificial Intelligence</h1>
+    <p>Module 2: Large Language Models (LLMs)</p>
+    <span class="tag">Beginner to Intermediate</span>
+    <p>Where Ideas Become the Future</p>
+</header>
+
+<nav>
+    <a href="#objectives">Objectives</a>
+    <a href="#lecture1">LLMs</a>
+    <a href="#lecture2">Architecture</a>
+    <a href="#lecture3">Tokenization</a>
+    <a href="#lecture4">Embeddings</a>
+    <a href="#lecture5">Transformers</a>
+    <a href="#lecture6">Attention</a>
+    <a href="#lecture7">Training</a>
+    <a href="#lecture8">Parameters</a>
+    <a href="#lecture9">Temperature</a>
+    <a href="#lecture10">Hallucinations</a>
+    <a href="#practical">Practical</a>
+    <a href="#assignment">Assignment</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="container">
+
+<!-- OBJECTIVES -->
+
+<section id="objectives">
+    <h2>Module Overview</h2>
+
+    <p>
+        Large Language Models are the foundation of modern
+        Generative AI applications. They power conversational
+        assistants, coding tools, document analysis systems,
+        translation applications and intelligent AI agents.
+    </p>
+
+    <p>
+        In this module, students will learn how LLMs understand
+        and process text, how they generate responses, and
+        what technologies make these systems possible.
+    </p>
+
+    <h3>Learning Objectives</h3>
+
+    <ul>
+        <li>Understand what Large Language Models are.</li>
+        <li>Learn how LLMs process and generate text.</li>
+        <li>Understand tokenization and tokens.</li>
+        <li>Learn word and text embeddings.</li>
+        <li>Understand Transformer architecture.</li>
+        <li>Understand the Attention Mechanism.</li>
+        <li>Learn how GPT models are trained.</li>
+        <li>Understand model parameters and context windows.</li>
+        <li>Understand temperature and Top-P.</li>
+        <li>Identify and understand LLM hallucinations.</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Module Details:</strong>
+        <br>Duration: 12 Hours
+        <br>Sessions: 6
+        <br>Level: Beginner to Intermediate
+        <br>Prerequisite: Module 1 - Introduction to Generative AI
+    </div>
+</section>
+
+<!-- LECTURE 1 -->
+
+<section id="lecture1">
+    <h2>Lecture 1: What are Large Language Models?</h2>
+
+    <h3>1. Definition of LLM</h3>
+
+    <p>
+        A Large Language Model (LLM) is an Artificial Intelligence
+        model trained on large amounts of text data to understand
+        and generate human-like language.
+    </p>
+
+    <p>
+        LLMs can perform different language-related tasks,
+        including answering questions, summarizing documents,
+        translating languages, generating content and writing code.
+    </p>
+
+    <div class="highlight">
+        <strong>Simple Example:</strong>
+
+        <p>
+            Suppose you ask ChatGPT:
+        </p>
+
+        <p>
+            "Explain Artificial Intelligence in simple words."
+        </p>
+
+        <p>
+            The underlying language model processes your input
+            and generates a response by predicting suitable
+            next tokens based on the context.
+        </p>
+    </div>
+
+    <h3>2. Examples of Large Language Models</h3>
+
+    <table>
+        <tr>
+            <th>Model / Model Family</th>
+            <th>Organization</th>
+            <th>Purpose</th>
+        </tr>
+        <tr>
+            <td>GPT</td>
+            <td>OpenAI</td>
+            <td>Text, reasoning, coding and multimodal tasks.</td>
+        </tr>
+        <tr>
+            <td>Gemini</td>
+            <td>Google</td>
+            <td>Language and multimodal tasks.</td>
+        </tr>
+        <tr>
+            <td>Claude</td>
+            <td>Anthropic</td>
+            <td>Language, reasoning and coding.</td>
+        </tr>
+        <tr>
+            <td>Llama</td>
+            <td>Meta</td>
+            <td>Open-weight language models.</td>
+        </tr>
+        <tr>
+            <td>Mistral</td>
+            <td>Mistral AI</td>
+            <td>Language and coding models.</td>
+        </tr>
+        <tr>
+            <td>Qwen</td>
+            <td>Alibaba</td>
+            <td>Language, coding and multimodal models.</td>
+        </tr>
+    </table>
+
+    <h3>3. What Can LLMs Do?</h3>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Text Generation</h3>
+            <p>Generate articles, emails, stories and reports.</p>
+        </div>
+
+        <div class="card">
+            <h3>Question Answering</h3>
+            <p>Answer questions using learned patterns and context.</p>
+        </div>
+
+        <div class="card">
+            <h3>Translation</h3>
+            <p>Translate text between different languages.</p>
+        </div>
+
+        <div class="card">
+            <h3>Summarization</h3>
+            <p>Convert long documents into shorter summaries.</p>
+        </div>
+
+        <div class="card">
+            <h3>Code Generation</h3>
+            <p>Write code and assist with debugging.</p>
+        </div>
+
+        <div class="card">
+            <h3>Conversation</h3>
+            <p>Maintain conversations using previous context.</p>
+        </div>
+    </div>
+
+    <h3>4. How Does an LLM Work?</h3>
+
+    <p>
+        A simplified LLM text-generation workflow consists of
+        several stages.
+    </p>
+
+    <div class="flow">
+        <div class="flow-box">
+            <strong>1. User Input</strong>
+            <p>Example: Explain Machine Learning.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>2. Tokenization</strong>
+            <p>Convert the input text into tokens.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>3. Embeddings</strong>
+            <p>Convert token IDs into numerical vectors.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>4. Transformer Processing</strong>
+            <p>Process context using attention and neural network layers.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>5. Next Token Prediction</strong>
+            <p>Calculate probabilities for possible next tokens.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>6. Output Generation</strong>
+            <p>Generate the response token by token.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <strong>Important:</strong>
+        This is a simplified text-based LLM workflow.
+        Some modern LLMs also process images, audio and other
+        modalities through additional model components.
+    </div>
+</section>
+
+<!-- LECTURE 2 -->
+
+<section id="lecture2">
+    <h2>Lecture 2: Understanding LLM Architecture</h2>
+
+    <h3>1. What is Model Architecture?</h3>
+
+    <p>
+        Model architecture describes the internal structure
+        and components of an AI model. It explains how data
+        moves through the model and how computations are performed.
+    </p>
+
+    <h3>2. Main Components of a Typical Transformer-Based LLM</h3>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Tokenizer</h3>
+            <p>Converts text into token IDs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Embedding Layer</h3>
+            <p>Converts token IDs into numerical vectors.</p>
+        </div>
+
+        <div class="card">
+            <h3>Positional Information</h3>
+            <p>Provides information about token positions.</p>
+        </div>
+
+        <div class="card">
+            <h3>Attention Layers</h3>
+            <p>Help the model identify relationships between tokens.</p>
+        </div>
+
+        <div class="card">
+            <h3>Feed-Forward Networks</h3>
+            <p>Perform additional neural network computations.</p>
+        </div>
+
+        <div class="card">
+            <h3>Output Layer</h3>
+            <p>Produces scores for possible next tokens.</p>
+        </div>
+    </div>
+
+    <h3>3. Simplified GPT Architecture</h3>
+
+    <div class="flow">
+
+        <div class="flow-box">
+            <strong>Input Text</strong>
+            <p>"Artificial Intelligence is..."</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Tokenizer</strong>
+            <p>Text to Token IDs</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Token Embeddings + Position Information</strong>
+            <p>Numerical representations</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Transformer Blocks</strong>
+            <p>Masked Self-Attention + Feed-Forward Networks</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Output Projection</strong>
+            <p>Vocabulary scores (logits)</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Probability Distribution</strong>
+            <p>Possible next tokens</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Token Selection</strong>
+            <p>Select the next token.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Generated Text</strong>
+            <p>Continue until the response is complete.</p>
+        </div>
+
+    </div>
+
+    <h3>4. What is GPT?</h3>
+
+    <p>
+        GPT stands for Generative Pre-trained Transformer.
+    </p>
+
+    <ul>
+        <li><strong>Generative:</strong> Generates new content.</li>
+        <li><strong>Pre-trained:</strong> Trained on large datasets before being adapted for specific tasks.</li>
+        <li><strong>Transformer:</strong> Uses Transformer architecture.</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Remember:</strong>
+        GPT is commonly based on a decoder-only Transformer
+        architecture that predicts the next token using previous
+        context.
+    </div>
+</section>
+
+<!-- LECTURE 3 -->
+
+<section id="lecture3">
+    <h2>Lecture 3: Tokenization</h2>
+
+    <h3>1. What is Tokenization?</h3>
+
+    <p>
+        Tokenization is the process of converting text into
+        smaller units called tokens that a language model
+        can process.
+    </p>
+
+    <p>
+        A token may represent a complete word, part of a word,
+        punctuation mark or another text unit.
+    </p>
+
+    <div class="highlight">
+        <strong>Example:</strong>
+
+        <p>Input sentence:</p>
+        <p>"I love Artificial Intelligence."</p>
+
+        <p>Illustrative token breakdown:</p>
+
+        <p>
+            <strong>[I] [love] [Artificial] [Intelligence] [. ]</strong>
+        </p>
+
+        <p>
+            Actual tokenization depends on the tokenizer.
+            A word can also be divided into multiple tokens.
+        </p>
+    </div>
+
+    <h3>2. Why Do We Need Tokenization?</h3>
+
+    <ul>
+        <li>Computers process numerical data.</li>
+        <li>LLMs require tokens as input units.</li>
+        <li>Tokenization converts text into manageable units.</li>
+        <li>It helps models handle unfamiliar words.</li>
+        <li>It provides a standard input representation.</li>
+    </ul>
+
+    <h3>3. Types of Tokenization</h3>
+
+    <div class="card">
+        <h3>Word-Level Tokenization</h3>
+        <p>Divides text into complete words.</p>
+        <pre>Input: I love AI
+
+Tokens:
+["I", "love", "AI"]</pre>
+    </div>
+
+    <div class="card">
+        <h3>Character-Level Tokenization</h3>
+        <p>Divides text into individual characters.</p>
+        <pre>Input: CAT
+
+Tokens:
+["C", "A", "T"]</pre>
+    </div>
+
+    <div class="card">
+        <h3>Subword Tokenization</h3>
+        <p>Divides words into smaller meaningful or learned units.</p>
+        <pre>Example illustration:
+
+"unhappiness"
+
+["un", "happi", "ness"]
+
+Actual output depends on tokenizer.</pre>
+    </div>
+
+    <h3>4. Token IDs</h3>
+
+    <p>
+        After tokenization, tokens are mapped to numerical
+        identifiers called Token IDs.
+    </p>
+
+    <table>
+        <tr>
+            <th>Token</th>
+            <th>Illustrative Token ID</th>
+        </tr>
+        <tr>
+            <td>I</td>
+            <td>101</td>
+        </tr>
+        <tr>
+            <td>Love</td>
+            <td>205</td>
+        </tr>
+        <tr>
+            <td>AI</td>
+            <td>310</td>
+        </tr>
+    </table>
+
+    <p>
+        These numbers are only illustrative, not actual token IDs
+        from a specific model.
+    </p>
+
+    <h3>5. Tokens vs Words</h3>
+
+    <table>
+        <tr>
+            <th>Words</th>
+            <th>Tokens</th>
+        </tr>
+        <tr>
+            <td>Complete language words</td>
+            <td>Model-specific text units</td>
+        </tr>
+        <tr>
+            <td>Human-readable</td>
+            <td>Mapped to numerical IDs</td>
+        </tr>
+        <tr>
+            <td>Counted by spaces in simple cases</td>
+            <td>Counted using the model tokenizer</td>
+        </tr>
+    </table>
+
+    <div class="highlight">
+        <strong>Important:</strong>
+        One word does not always equal one token.
+        A single word may become multiple tokens, and a token
+        may contain part of a word or punctuation.
+    </div>
+
+    <h3>6. Tokenization and API Cost</h3>
+
+    <p>
+        Many LLM APIs calculate usage and pricing based on
+        input and output tokens.
+    </p>
+
+    <p>
+        Input tokens are the tokens sent to the model.
+        Output tokens are the tokens generated by the model.
+    </p>
+
+    <p>
+        More tokens generally mean more token usage, although
+        actual pricing depends on the model and provider.
+    </p>
+</section>
+
+<!-- LECTURE 4 -->
+
+<section id="lecture4">
+    <h2>Lecture 4: Embeddings</h2>
+
+    <h3>1. What are Embeddings?</h3>
+
+    <p>
+        Embeddings are numerical vector representations of
+        text, words, sentences or other data.
+    </p>
+
+    <p>
+        They help AI systems represent information in a form
+        that can be processed mathematically.
+    </p>
+
+    <div class="highlight">
+        <strong>Simple Example:</strong>
+
+        <p>Consider these words:</p>
+
+        <ul>
+            <li>King</li>
+            <li>Queen</li>
+            <li>Apple</li>
+            <li>Orange</li>
+        </ul>
+
+        <p>
+            An embedding model may represent these words as
+            numerical vectors. Depending on the model, words
+            with related meanings may have vectors that are
+            closer together.
+        </p>
+    </div>
+
+    <h3>2. What is a Vector?</h3>
+
+    <p>
+        A vector is an ordered collection of numerical values.
+    </p>
+
+    <p>Example:</p>
+
+    <pre>
+Word: AI
+
+Illustrative vector:
+
+[0.21, 0.45, 0.78, 0.12, 0.91]
+</pre>
+
+    <p>
+        Real embedding vectors can contain hundreds or thousands
+        of dimensions, depending on the embedding model.
+    </p>
+
+    <h3>3. Why Are Embeddings Important?</h3>
+
+    <ul>
+        <li>Represent text numerically.</li>
+        <li>Enable semantic search.</li>
+        <li>Support document retrieval.</li>
+        <li>Help find related information.</li>
+        <li>Power Retrieval-Augmented Generation (RAG).</li>
+        <li>Support recommendation systems.</li>
+    </ul>
+
+    <h3>4. Semantic Similarity</h3>
+
+    <p>
+        Semantic similarity measures how closely two pieces
+        of information are related in meaning.
+    </p>
+
+    <div class="comparison">
+        <div>
+            <strong>Sentence A</strong>
+            <p>"How can I learn Python?"</p>
+        </div>
+
+        <div>
+            <strong>Sentence B</strong>
+            <p>"What is the best way to study Python programming?"</p>
+        </div>
+    </div>
+
+    <p>
+        Although these sentences use different words,
+        they have similar meanings.
+    </p>
+
+    <h3>5. Cosine Similarity</h3>
+
+    <p>
+        Cosine similarity is a mathematical method used to
+        measure the similarity between two vectors based
+        on the angle between them.
+    </p>
+
+    <p>Formula:</p>
+
+    <pre>
+Cosine Similarity = (A . B) / (||A|| * ||B||)
+</pre>
+
+    <p>Where:</p>
+
+    <ul>
+        <li>A and B are vectors.</li>
+        <li>A . B represents the dot product.</li>
+        <li>||A|| represents the magnitude of vector A.</li>
+        <li>||B|| represents the magnitude of vector B.</li>
+    </ul>
+
+    <h3>6. Embeddings in Real Applications</h3>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Semantic Search</h3>
+            <p>Find documents based on meaning rather than exact keywords.</p>
+        </div>
+
+        <div class="card">
+            <h3>Recommendation</h3>
+            <p>Find products or content related to user interests.</p>
+        </div>
+
+        <div class="card">
+            <h3>RAG Systems</h3>
+            <p>Retrieve relevant documents before generating answers.</p>
+        </div>
+
+        <div class="card">
+            <h3>Document Search</h3>
+            <p>Find relevant information from large collections of files.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <strong>Remember:</strong>
+        Tokenization converts text into token IDs.
+        Embedding models convert tokens or text into numerical vectors.
+    </div>
+</section>
+
+<!-- LECTURE 5 -->
+
+<section id="lecture5">
+    <h2>Lecture 5: Transformers Architecture</h2>
+
+    <h3>1. What is a Transformer?</h3>
+
+    <p>
+        Transformer is a Deep Learning architecture introduced
+        in the research paper "Attention Is All You Need"
+        published in 2017.
+    </p>
+
+    <p>
+        It uses attention mechanisms to process relationships
+        between different elements in a sequence.
+    </p>
+
+    <h3>2. Why Were Transformers Developed?</h3>
+
+    <p>
+        Earlier sequence models, such as RNNs, processed
+        sequences step by step.
+    </p>
+
+    <p>
+        Transformers introduced attention-based processing
+        that allows greater parallelization during training
+        and helps model long-range relationships.
+    </p>
+
+    <h3>3. Main Transformer Components</h3>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Input Embeddings</h3>
+            <p>Convert tokens into numerical representations.</p>
+        </div>
+
+        <div class="card">
+            <h3>Positional Encoding</h3>
+            <p>Provides information about token positions.</p>
+        </div>
+
+        <div class="card">
+            <h3>Self-Attention</h3>
+            <p>Identifies relationships between tokens.</p>
+        </div>
+
+        <div class="card">
+            <h3>Feed-Forward Network</h3>
+            <p>Processes representations through neural network layers.</p>
+        </div>
+
+        <div class="card">
+            <h3>Normalization</h3>
+            <p>Helps stabilize model computations.</p>
+        </div>
+
+        <div class="card">
+            <h3>Residual Connections</h3>
+            <p>Help information and gradients flow through deep networks.</p>
+        </div>
+    </div>
+
+    <h3>4. Transformer Architecture</h3>
+
+    <div class="flow">
+
+        <div class="flow-box">
+            <strong>Input Text</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Tokenization</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Embedding + Position Information</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Multi-Head Attention</strong>
+            <p>Understand token relationships.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Feed-Forward Network</strong>
+            <p>Transform the representations.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Repeated Transformer Layers</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Output Layer</strong>
+            <p>Generate output scores.</p>
+        </div>
+
+    </div>
+
+    <h3>5. Encoder vs Decoder</h3>
+
+    <div class="comparison">
+
+        <div>
+            <h3>Encoder</h3>
+
+            <ul>
+                <li>Processes input sequences.</li>
+                <li>Builds contextual representations.</li>
+                <li>Can use bidirectional attention.</li>
+            </ul>
+
+            <strong>Example:</strong>
+            <p>BERT</p>
+        </div>
+
+        <div>
+            <h3>Decoder</h3>
+
+            <ul>
+                <li>Generates output sequences.</li>
+                <li>Uses previous tokens as context.</li>
+                <li>Commonly uses causal masking.</li>
+            </ul>
+
+            <strong>Example:</strong>
+            <p>GPT</p>
+        </div>
+
+    </div>
+
+    <h3>6. Encoder-Decoder Architecture</h3>
+
+    <p>
+        Some Transformer models use both an encoder and decoder.
+        The encoder processes the input and the decoder generates
+        the output using information from the encoder.
+    </p>
+
+    <strong>Example:</strong>
+    <p>T5 and the original Transformer architecture.</p>
+
+    <div class="highlight">
+        <strong>Important:</strong>
+        GPT is decoder-only, BERT is encoder-only, and
+        T5 is an encoder-decoder model.
+    </div>
+</section>
+
+<!-- LECTURE 6 -->
+
+<section id="lecture6">
+    <h2>Lecture 6: Attention Mechanism</h2>
+
+    <h3>1. What is Attention?</h3>
+
+    <p>
+        Attention is a mechanism that allows a model to focus
+        on relevant parts of the input while processing information.
+    </p>
+
+    <div class="highlight">
+        <strong>Example:</strong>
+
+        <p>
+            "The animal did not cross the road because it was tired."
+        </p>
+
+        <p>
+            When processing the word "it", the model needs to
+            consider relevant words in the sentence to understand
+            what "it" refers to.
+        </p>
+    </div>
+
+    <h3>2. Query, Key and Value (Q, K, V)</h3>
+
+    <p>
+        Attention uses three important representations:
+    </p>
+
+    <ul>
+        <li><strong>Query (Q):</strong> Represents what information a token is looking for.</li>
+        <li><strong>Key (K):</strong> Represents what information a token offers for matching.</li>
+        <li><strong>Value (V):</strong> Contains the information that contributes to the output.</li>
+    </ul>
+
+    <h3>3. How Does Attention Work?</h3>
+
+    <div class="flow">
+
+        <div class="flow-box">
+            <strong>Input Representations</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Create Q, K and V</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Calculate Attention Scores</strong>
+            <p>Compare queries and keys.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Apply Softmax</strong>
+            <p>Convert scores into normalized weights.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Weighted Values</strong>
+            <p>Combine information using attention weights.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Attention Output</strong>
+        </div>
+
+    </div>
+
+    <h3>4. Attention Formula</h3>
+
+    <p>
+        Scaled Dot-Product Attention is calculated using:
+    </p>
+
+    <pre>
+Attention(Q, K, V) =
+Softmax((Q * K transpose) / sqrt(d_k)) * V
+</pre>
+
+    <p>Where:</p>
+
+    <ul>
+        <li>Q = Query matrix</li>
+        <li>K = Key matrix</li>
+        <li>V = Value matrix</li>
+        <li>d_k = Dimension of key vectors</li>
+        <li>Softmax = Normalization function</li>
+    </ul>
+
+    <h3>5. What is Multi-Head Attention?</h3>
+
+    <p>
+        Multi-Head Attention allows a Transformer to use
+        multiple attention mechanisms in parallel.
+    </p>
+
+    <p>
+        Different heads can learn different relationships
+        between tokens.
+    </p>
+
+    <h3>6. What is Masked Self-Attention?</h3>
+
+    <p>
+        Decoder-only GPT models use causal or masked
+        self-attention so that a token cannot attend to
+        future tokens during next-token prediction.
+    </p>
+
+    <p>
+        This ensures that the model generates text using
+        the previous context.
+    </p>
+
+    <div class="highlight">
+        <strong>Remember:</strong>
+        Attention helps LLMs identify which parts of the
+        available context are relevant when processing a token.
+    </div>
+</section>
+
+<!-- LECTURE 7 -->
+
+<section id="lecture7">
+    <h2>Lecture 7: How Are LLMs Trained?</h2>
+
+    <h3>1. What is Model Training?</h3>
+
+    <p>
+        Model training is the process of adjusting a neural
+        network's parameters using data so that it learns
+        patterns and improves its predictions.
+    </p>
+
+    <h3>2. Pre-training</h3>
+
+    <p>
+        During pre-training, an LLM learns language patterns
+        from a large collection of text and other data.
+    </p>
+
+    <p>
+        Many GPT-style models use next-token prediction
+        as their pre-training objective.
+    </p>
+
+    <div class="highlight">
+        <strong>Example:</strong>
+
+        <p>Input:</p>
+        <p>"The sun rises in the..."</p>
+
+        <p>Possible next token:</p>
+        <p>"east"</p>
+
+        <p>
+            The model learns to assign higher probability
+            to suitable next tokens during training.
+        </p>
+    </div>
+
+    <h3>3. Fine-Tuning</h3>
+
+    <p>
+        Fine-tuning is the process of further training a
+        pre-trained model using a more specific dataset
+        or objective.
+    </p>
+
+    <strong>Examples:</strong>
+
+    <ul>
+        <li>Medical domain applications.</li>
+        <li>Legal document assistants.</li>
+        <li>Customer support systems.</li>
+        <li>Specialized coding assistants.</li>
+    </ul>
+
+    <h3>4. Instruction Fine-Tuning</h3>
+
+    <p>
+        Instruction fine-tuning trains models on examples
+        containing instructions and appropriate responses.
+        It helps models follow user instructions more effectively.
+    </p>
+
+    <h3>5. Human Feedback and Alignment</h3>
+
+    <p>
+        Human feedback can be used to improve how models
+        respond to user requests.
+    </p>
+
+    <p>
+        Reinforcement Learning from Human Feedback (RLHF)
+        is one approach used in some model-development pipelines.
+    </p>
+
+    <h3>6. Simplified LLM Training Pipeline</h3>
+
+    <div class="flow">
+
+        <div class="flow-box">
+            <strong>Data Collection</strong>
+            <p>Collect training datasets.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Data Preparation</strong>
+            <p>Filter, clean and prepare the data.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Tokenization</strong>
+            <p>Convert text into token IDs.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Pre-training</strong>
+            <p>Learn language patterns and predict tokens.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Fine-tuning / Alignment</strong>
+            <p>Adapt the model to specific tasks and behaviors.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Evaluation</strong>
+            <p>Test performance and safety.</p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Deployment</strong>
+            <p>Make the model available for applications.</p>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+        <strong>Important:</strong>
+        Not every LLM follows exactly the same training pipeline.
+        Training and alignment techniques differ between models.
+    </div>
+</section>
+
+<!-- LECTURE 8 -->
+
+<section id="lecture8">
+    <h2>Lecture 8: Parameters, Model Size and Context Window</h2>
+
+    <h3>1. What are Model Parameters?</h3>
+
+    <p>
+        Parameters are the learned numerical values inside
+        a neural network. They are adjusted during training
+        to help the model learn patterns from data.
+    </p>
+
+    <p>
+        In neural networks, weights and biases are examples
+        of trainable parameters.
+    </p>
+
+    <h3>2. Understanding Model Size</h3>
+
+    <p>
+        Model size is often described using the number of
+        parameters in a model.
+    </p>
+
+    <table>
+        <tr>
+            <th>Term</th>
+            <th>Meaning</th>
+        </tr>
+        <tr>
+            <td>1 Million</td>
+            <td>1,000,000 parameters</td>
+        </tr>
+        <tr>
+            <td>1 Billion</td>
+            <td>1,000,000,000 parameters</td>
+        </tr>
+        <tr>
+            <td>1 Trillion</td>
+            <td>1,000,000,000,000 parameters</td>
+        </tr>
+    </table>
+
+    <div class="highlight">
+        <strong>Example:</strong>
+        <p>
+            A model described as having 7 billion parameters
+            has approximately 7 billion learned numerical values.
+        </p>
+    </div>
+
+    <h3>3. Do More Parameters Always Mean Better AI?</h3>
+
+    <p>No. Model performance also depends on:</p>
+
+    <ul>
+        <li>Training data quality.</li>
+        <li>Model architecture.</li>
+        <li>Training methodology.</li>
+        <li>Training compute.</li>
+        <li>Inference optimization.</li>
+        <li>Evaluation methodology.</li>
+    </ul>
+
+    <h3>4. What is a Context Window?</h3>
+
+    <p>
+        A context window is the maximum amount of input and
+        generated content that a model can process within
+        a particular context, measured in tokens.
+    </p>
+
+    <div class="highlight">
+        <strong>Example:</strong>
+
+        <p>
+            Suppose a model has a context window of 8,000 tokens.
+        </p>
+
+        <p>
+            The conversation history, instructions, input and
+            generated output all use part of the available context.
+        </p>
+    </div>
+
+    <h3>5. Context Window vs Memory</h3>
+
+    <div class="comparison">
+        <div>
+            <h3>Context Window</h3>
+            <ul>
+                <li>Current available context.</li>
+                <li>Measured in tokens.</li>
+                <li>Limited by model capacity.</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Memory</h3>
+            <ul>
+                <li>Information stored or retrieved for later use.</li>
+                <li>Can exist outside the model's current context.</li>
+                <li>Depends on application design.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>6. Why is Context Window Important?</h3>
+
+    <ul>
+        <li>Long document analysis.</li>
+        <li>Maintaining conversation context.</li>
+        <li>Processing large code files.</li>
+        <li>Working with multiple documents.</li>
+        <li>Building RAG applications.</li>
+    </ul>
+</section>
+
+<!-- LECTURE 9 -->
+
+<section id="lecture9">
+    <h2>Lecture 9: Temperature and Top-P</h2>
+
+    <h3>1. What is Temperature?</h3>
+
+    <p>
+        Temperature is a generation parameter that controls
+        how the model's probability distribution over
+        possible next tokens is adjusted.
+    </p>
+
+    <p>
+        Lower temperatures generally make the model's output
+        more predictable. Higher temperatures generally
+        produce more varied and less predictable outputs.
+    </p>
+
+    <table>
+        <tr>
+            <th>Temperature</th>
+            <th>General Behavior</th>
+        </tr>
+        <tr>
+            <td>0.0 - 0.2</td>
+            <td>More predictable output.</td>
+        </tr>
+        <tr>
+            <td>0.3 - 0.5</td>
+            <td>Relatively focused output.</td>
+        </tr>
+        <tr>
+            <td>0.6 - 0.8</td>
+            <td>More varied output.</td>
+        </tr>
+        <tr>
+            <td>0.9 - 1.2</td>
+            <td>Potentially more diverse output.</td>
+        </tr>
+    </table>
+
+    <p>
+        These ranges are illustrative, not universal.
+        Temperature behavior depends on the model and API.
+    </p>
+
+    <h3>2. Temperature Formula</h3>
+
+    <p>
+        Temperature is applied to model logits before
+        converting them into probabilities.
+    </p>
+
+    <pre>
+P(token) = Softmax(logits / Temperature)
+</pre>
+
+    <h3>3. Practical Example</h3>
+
+    <p>
+        Suppose you ask an LLM:
+    </p>
+
+    <p><strong>"Give me a business name for an AI company."</strong></p>
+
+    <div class="comparison">
+        <div>
+            <h3>Low Temperature</h3>
+            <p>AI Solutions</p>
+            <p>Smart AI Technologies</p>
+            <p>Future AI Systems</p>
+        </div>
+
+        <div>
+            <h3>Higher Temperature</h3>
+            <p>NeuroNova Labs</p>
+            <p>MindSpark Technologies</p>
+            <p>QuantumNest AI</p>
+        </div>
+    </div>
+
+    <p>
+        These are illustrative examples of the general
+        difference in output diversity.
+    </p>
+
+    <h3>4. What is Top-P?</h3>
+
+    <p>
+        Top-P is a sampling technique also called nucleus
+        sampling. It selects from the smallest group of
+        candidate tokens whose cumulative probability
+        reaches a chosen threshold.
+    </p>
+
+    <div class="highlight">
+        <strong>Example:</strong>
+        <p>
+            Suppose the next-token probabilities are:
+        </p>
+
+        <table>
+            <tr>
+                <th>Token</th>
+                <th>Probability</th>
+            </tr>
+            <tr>
+                <td>Apple</td>
+                <td>50%</td>
+            </tr>
+            <tr>
+                <td>Orange</td>
+                <td>25%</td>
+            </tr>
+            <tr>
+                <td>Banana</td>
+                <td>15%</td>
+            </tr>
+            <tr>
+                <td>Grapes</td>
+                <td>10%</td>
+            </tr>
+        </table>
+
+        <p>
+            If Top-P is 0.75, the smallest group reaching
+            75% cumulative probability is Apple and Orange.
+        </p>
+    </div>
+
+    <h3>5. Temperature vs Top-P</h3>
+
+    <table>
+        <tr>
+            <th>Temperature</th>
+            <th>Top-P</th>
+        </tr>
+        <tr>
+            <td>Adjusts probability distribution sharpness.</td>
+            <td>Controls the cumulative probability pool for sampling.</td>
+        </tr>
+        <tr>
+            <td>Controls randomness and diversity.</td>
+            <td>Restricts candidate tokens.</td>
+        </tr>
+    </table>
+
+    <div class="highlight">
+        <strong>Important:</strong>
+        Temperature and Top-P are often alternative ways
+        of adjusting generation behavior. Avoid changing
+        both simultaneously when trying to understand their
+        individual effects. API support varies by model.
+    </div>
+</section>
+
+<!-- LECTURE 10 -->
+
+<section id="lecture10">
+    <h2>Lecture 10: Hallucinations in LLMs</h2>
+
+    <h3>1. What is an AI Hallucination?</h3>
+
+    <p>
+        An AI hallucination occurs when a model generates
+        incorrect, fabricated or unsupported information
+        that may appear convincing.
+    </p>
+
+    <div class="highlight">
+        <strong>Example:</strong>
+
+        <p>
+            User: Who won a fictional football tournament
+            that never happened?
+        </p>
+
+        <p>
+            AI: The model may generate a team name and a
+            fictional result instead of admitting that
+            the event does not exist.
+        </p>
+    </div>
+
+    <h3>2. Why Do LLMs Hallucinate?</h3>
+
+    <ul>
+        <li>Incomplete training information.</li>
+        <li>Ambiguous user questions.</li>
+        <li>Insufficient context.</li>
+        <li>Outdated knowledge.</li>
+        <li>Weak or missing source information.</li>
+        <li>Models optimize for generating likely continuations,
+            not guaranteed factual correctness.</li>
+    </ul>
+
+    <h3>3. How Can We Reduce Hallucinations?</h3>
+
+    <ul>
+        <li>Use clear and specific prompts.</li>
+        <li>Provide reliable reference documents.</li>
+        <li>Use Retrieval-Augmented Generation (RAG).</li>
+        <li>Ask the model to identify uncertainty.</li>
+        <li>Verify important information from reliable sources.</li>
+        <li>Evaluate model outputs.</li>
+        <li>Use domain-specific validation.</li>
+    </ul>
+
+    <h3>4. RAG as a Hallucination-Reduction Technique</h3>
+
+    <p>
+        Retrieval-Augmented Generation (RAG) retrieves
+        relevant information from external documents
+        and provides it to an LLM as context.
+    </p>
+
+    <div class="flow">
+        <div class="flow-box">
+            <strong>User Question</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Retrieve Relevant Documents</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Provide Context to LLM</strong>
+        </div>
+
+        <div class="arrow">↓</div>
+
+        <div class="flow-box">
+            <strong>Generate Answer</strong>
+        </div>
+    </div>
+
+    <div class="highlight">
+        <strong>Remember:</strong>
+        RAG can improve factual grounding, but it does not
+        guarantee that an AI system will always produce correct answers.
+    </div>
+</section>
+
+<!-- PRACTICAL -->
+
+<section id="practical">
+    <h2>Practical Lab Activities</h2>
+
+    <h3>Lab 1: Explore LLMs</h3>
+
+    <p>Students should explore different language models:</p>
+
+    <ul>
+        <li>ChatGPT</li>
+        <li>Google Gemini</li>
+        <li>Claude</li>
+        <li>Hugging Face models</li>
+    </ul>
+
+    <p>
+        Ask the same question to different models and compare
+        their answers.
+    </p>
+
+    <h3>Lab 2: Explore Tokenization</h3>
+
+    <p>
+        Use the OpenAI Tokenizer to explore how text is
+        divided into tokens.
+    </p>
+
+    <p>
+        Website:
+        <a href="https://platform.openai.com/tokenizer"
+           target="_blank" rel="noopener">
+           OpenAI Tokenizer
+        </a>
+    </p>
+
+    <ol>
+        <li>Enter a simple English sentence.</li>
+        <li>Observe the token breakdown.</li>
+        <li>Enter a long paragraph.</li>
+        <li>Enter Urdu text.</li>
+        <li>Compare token counts.</li>
+        <li>Observe how punctuation affects tokenization.</li>
+    </ol>
+
+    <h3>Lab 3: Explore Embeddings</h3>
+
+    <p>
+        Students should understand embeddings by comparing
+        sentences with similar and different meanings.
+    </p>
+
+    <p>Example sentences:</p>
+
+    <ul>
+        <li>I want to learn Python.</li>
+        <li>How can I study Python programming?</li>
+        <li>Today is a beautiful day.</li>
+        <li>Artificial Intelligence is transforming industries.</li>
+    </ul>
+
+    <p>
+        Discuss which sentences are semantically similar.
+    </p>
+
+    <h3>Lab 4: Explore Temperature</h3>
+
+    <p>Use an LLM playground or API that supports temperature.</p>
+
+    <ol>
+        <li>Write a prompt asking for a creative story.</li>
+        <li>Generate output with a low temperature.</li>
+        <li>Generate output with a higher temperature.</li>
+        <li>Compare the results.</li>
+        <li>Record the differences.</li>
+    </ol>
+
+    <h3>Lab 5: Explore Hallucinations</h3>
+
+    <ol>
+        <li>Ask the model a factual question.</li>
+        <li>Ask a question about an imaginary event.</li>
+        <li>Check whether the model invents information.</li>
+        <li>Provide a reliable reference document.</li>
+        <li>Ask the same question again.</li>
+        <li>Compare the answers.</li>
+    </ol>
+
+</section>
+
+<!-- ASSIGNMENT -->
+
+<section id="assignment">
+    <h2>Module 2: Student Assignment</h2>
+
+    <h3>Project: Understanding Large Language Models</h3>
+
+    <p>
+        Students must prepare a report covering the following topics:
+    </p>
+
+    <ol>
+        <li>Define Large Language Models.</li>
+        <li>Explain how LLMs work.</li>
+        <li>Explain GPT architecture.</li>
+        <li>Explain tokenization with examples.</li>
+        <li>Explain Token IDs.</li>
+        <li>Explain embeddings and vectors.</li>
+        <li>Explain semantic similarity.</li>
+        <li>Explain Transformer architecture.</li>
+        <li>Explain the Attention Mechanism.</li>
+        <li>Explain Query, Key and Value.</li>
+        <li>Explain pre-training and fine-tuning.</li>
+        <li>Explain model parameters.</li>
+        <li>Explain context windows.</li>
+        <li>Differentiate temperature and Top-P.</li>
+        <li>Explain LLM hallucinations.</li>
+    </ol>
+
+    <div class="highlight">
+        <strong>Practical Requirements:</strong>
+
+        <ul>
+            <li>Compare responses from three LLMs.</li>
+            <li>Analyze tokenization of five sentences.</li>
+            <li>Compare low and high temperature outputs.</li>
+            <li>Identify two examples of potential hallucinations.</li>
+            <li>Include screenshots and explanations.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+    <h2>Module 2: Assessment Quiz</h2>
+
+    <p>
+        Select one correct answer for every question.
+        Submit the quiz to calculate your score and review explanations.
+    </p>
+
+    <form id="quizForm">
+        <div id="questions"></div>
+
+        <button type="button" onclick="submitQuiz()">
+            Submit Quiz
+        </button>
+
+        <button type="button" onclick="resetQuiz()">
+            Try Again
+        </button>
+    </form>
+
+    <div id="result"></div>
+</section>
+
+<!-- SCHEDULE -->
+
+<section id="schedule">
+    <h2>Instructor's Teaching Schedule</h2>
+
+    <table>
+        <tr>
+            <th>Session</th>
+            <th>Topics</th>
+            <th>Duration</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Introduction to LLMs and Architecture</td>
+            <td>2 Hours</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Tokenization and Token IDs</td>
+            <td>2 Hours</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Embeddings and Semantic Similarity</td>
+            <td>2 Hours</td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>Transformers and Attention Mechanism</td>
+            <td>2 Hours</td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>Training, Parameters and Context Window</td>
+            <td>2 Hours</td>
+        </tr>
+
+        <tr>
+            <td>6</td>
+            <td>Temperature, Top-P, Hallucinations and Assessment</td>
+            <td>2 Hours</td>
+        </tr>
+
+        <tr>
+            <th colspan="2">Total Duration</th>
+            <th>12 Hours</th>
+        </tr>
+    </table>
+</section>
+
+<!-- OUTCOMES -->
+
+<section id="outcomes">
+    <h2>Module Completion: Expected Learning Outcomes</h2>
+
+    <p>After completing this module, students should be able to:</p>
+
+    <ul>
+        <li>Define Large Language Models.</li>
+        <li>Explain how LLMs process text.</li>
+        <li>Understand tokenization and token IDs.</li>
+        <li>Explain embeddings and vector representations.</li>
+        <li>Understand Transformer architecture.</li>
+        <li>Explain the Attention Mechanism.</li>
+        <li>Understand GPT architecture.</li>
+        <li>Explain how LLMs are trained.</li>
+        <li>Understand parameters and context windows.</li>
+        <li>Understand temperature and Top-P.</li>
+        <li>Identify and reduce potential hallucinations.</li>
+    </ul>
+
+    <div class="highlight">
+        <h3>Instructor's Teaching Strategy</h3>
+
+        <p>
+            Do not teach students only definitions.
+            Explain what happens internally when a user sends
+            a message to ChatGPT.
+        </p>
+
+        <p>
+            Demonstrate tokenization using the OpenAI Tokenizer.
+            Explain embeddings with simple numerical examples.
+            Draw the Transformer architecture on a whiteboard.
+            Explain how attention helps the model process context.
+        </p>
+
+        <p>
+            Students should understand the complete journey:
+            text input, tokens, embeddings, Transformer processing
+            and next-token generation.
+        </p>
+    </div>
+</section>
+
+<!-- NEXT MODULE -->
+
+<section>
+    <h2>Coming Next: Module 3</h2>
+
+    <h3>Prompt Engineering</h3>
+
+    <ul>
+        <li>Introduction to Prompt Engineering.</li>
+        <li>Zero-shot Prompting.</li>
+        <li>One-shot and Few-shot Prompting.</li>
+        <li>Chain-of-Thought Prompting.</li>
+        <li>Role-based Prompting.</li>
+        <li>System and User Prompts.</li>
+        <li>Structured Prompting.</li>
+        <li>JSON Output Generation.</li>
+        <li>Prompt Optimization.</li>
+        <li>Advanced Prompting Techniques.</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Learning Journey:</strong>
+
+        <p>
+            Understand how Large Language Models work internally,
+            then learn how to communicate with them effectively
+            through Prompt Engineering.
+        </p>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <div class="logo">ANDROMIND</div>
+    <p>Where Ideas Become the Future</p>
+    <p>AI | Robotics | Drone Technology | Computer Vision | Automation</p>
+    <p>AndroMind Institute</p>
+    <span>Learn Today. Build Tomorrow.</span>
+</footer>
+
+<script>
+
+const quiz = [
+
+{
+q: "What does LLM stand for?",
+o: [
+"Large Learning Machine",
+"Large Language Model",
+"Language Learning Method",
+"Linear Language Model"
+],
+a: 1,
+e: "LLM stands for Large Language Model."
+},
+
+{
+q: "What is the main purpose of an LLM?",
+o: [
+"Only storing files",
+"Understanding and generating language",
+"Managing computer hardware",
+"Creating operating systems"
+],
+a: 1,
+e: "LLMs are trained to process and generate language."
+},
+
+{
+q: "What is tokenization?",
+o: [
+"Converting text into smaller units called tokens",
+"Deleting text",
+"Compressing images",
+"Creating databases"
+],
+a: 0,
+e: "Tokenization divides text into model-specific units."
+},
+
+{
+q: "What is a Token ID?",
+o: [
+"A user password",
+"A numerical identifier assigned to a token",
+"A database address",
+"A programming language"
+],
+a: 1,
+e: "Token IDs are numerical identifiers used by language models."
+},
+
+{
+q: "What are embeddings?",
+o: [
+"Images",
+"Numerical vector representations",
+"Audio files",
+"HTML documents"
+],
+a: 1,
+e: "Embeddings represent data as numerical vectors."
+},
+
+{
+q: "Which architecture is commonly used by modern GPT models?",
+o: [
+"CNN",
+"RNN",
+"Decoder-only Transformer",
+"Decision Tree"
+],
+a: 2,
+e: "GPT models commonly use decoder-only Transformer architecture."
+},
+
+{
+q: "Which research paper introduced the Transformer architecture?",
+o: [
+"Attention Is All You Need",
+"Deep Learning Basics",
+"ImageNet",
+"Machine Learning Handbook"
+],
+a: 0,
+e: "The Transformer architecture was introduced in Attention Is All You Need (2017)."
+},
+
+{
+q: "What are the three components used in attention?",
+o: [
+"Input, Output, Memory",
+"Query, Key, Value",
+"Text, Image, Audio",
+"CPU, GPU, RAM"
+],
+a: 1,
+e: "Attention uses Query, Key and Value representations."
+},
+
+{
+q: "What is the purpose of pre-training?",
+o: [
+"Delete model parameters",
+"Learn patterns from large datasets",
+"Only create a user interface",
+"Install software"
+],
+a: 1,
+e: "Pre-training allows a model to learn patterns from large datasets."
+},
+
+{
+q: "What are model parameters?",
+o: [
+"Learned numerical values in a neural network",
+"Computer passwords",
+"Usernames",
+"File extensions"
+],
+a: 0,
+e: "Parameters are learned values such as weights and biases."
+},
+
+{
+q: "What is a context window?",
+o: [
+"Computer display size",
+"Amount of context a model can process",
+"Internet speed",
+"Number of files"
+],
+a: 1,
+e: "A context window is measured in tokens."
+},
+
+{
+q: "What does temperature control?",
+o: [
+"Computer temperature",
+"Generation probability distribution",
+"Internet connection",
+"File storage"
+],
+a: 1,
+e: "Temperature influences the distribution used for next-token sampling."
+},
+
+{
+q: "What is Top-P?",
+o: [
+"A programming language",
+"Nucleus sampling",
+"A database",
+"A neural network architecture"
+],
+a: 1,
+e: "Top-P selects a group of candidate tokens based on cumulative probability."
+},
+
+{
+q: "What is an AI hallucination?",
+o: [
+"A computer virus",
+"Incorrect or fabricated AI-generated information",
+"A hardware problem",
+"A network failure"
+],
+a: 1,
+e: "Hallucinations are incorrect or unsupported generated outputs."
+},
+
+{
+q: "Which technique can help ground LLM answers in external documents?",
+o: [
+"RAG",
+"HTML",
+"CSS",
+"File compression"
+],
+a: 0,
+e: "RAG retrieves relevant external information and supplies it as context."
+}
+
+];
+
+const questionsDiv = document.getElementById("questions");
+
+function loadQuiz() {
+
+    questionsDiv.innerHTML = "";
+
+    quiz.forEach((q, i) => {
+
+        let html = `
+            <div class="question">
+                <strong>${i + 1}. ${q.q}</strong>
+        `;
+
+        q.o.forEach((option, j) => {
+
+            html += `
+                <label>
+                    <input
+                        type="radio"
+                        name="q${i}"
+                        value="${j}">
+                    ${option}
+                </label>
+            `;
+
+        });
+
+        html += `</div>`;
+
+        questionsDiv.innerHTML += html;
+
+    });
+
+}
+
+function submitQuiz() {
+
+    let score = 0;
+    let unanswered = [];
+
+    quiz.forEach((q, i) => {
+
+        let selected = document.querySelector(
+            `input[name="q${i}"]:checked`
+        );
+
+        if (!selected) {
+            unanswered.push(i + 1);
+            return;
+        }
+
+        if (Number(selected.value) === q.a) {
+            score++;
+        }
+
+    });
+
+    if (unanswered.length > 0) {
+
+        alert(
+            "Please answer all questions. Missing: " +
+            unanswered.join(", ")
+        );
+
+        return;
+
+    }
+
+    let percentage = (score / quiz.length) * 100;
+
+    let result = document.getElementById("result");
+
+    result.style.background = "#fff0ef";
+
+    result.innerHTML = `
+        <h3>Quiz Result</h3>
+
+        <h2>${score} / ${quiz.length}</h2>
+
+        <p>Percentage: ${percentage}%</p>
+
+        <p>
+            ${
+                percentage >= 80
+                ? "Excellent work! You have a strong understanding of LLMs."
+                : percentage >= 50
+                ? "Good effort! Review the topics and try again."
+                : "Keep learning! Study the notes and retake the quiz."
+            }
+        </p>
+
+        <hr>
+
+        <h3>Answer Explanations</h3>
+
+        ${quiz.map((q, i) => {
+
+            let selected = document.querySelector(
+                `input[name="q${i}"]:checked`
+            );
+
+            let correct = Number(selected.value) === q.a;
+
+            return `
+                <p>
+                    <strong>${i + 1}. ${q.q}</strong><br>
+                    ${correct ? "Correct" : "Incorrect"}<br>
+                    Correct Answer: ${q.o[q.a]}<br>
+                    Explanation: ${q.e}
+                </p>
+            `;
+
+        }).join("")}
+    `;
+
+    result.scrollIntoView({behavior: "smooth"});
+
+}
+
+function resetQuiz() {
+
+    document.getElementById("quizForm").reset();
+
+    document.getElementById("result").innerHTML = "";
+
+    loadQuiz();
+
+}
+
+loadQuiz();
+
+</script>
+
+</body>
+</html>
