@@ -4,7 +4,7 @@
 
 [Module 2 :  Large Language Models (LLMs) ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_2.html)
 
-[Module 2 :  Large Language Models (LLMs) ](https://malikabdulsalam.github.io/Generative-AI-AndroMind Practical/Module_2_practical.html)
+[Module 2 :  Large Language Models Practical (LLMs) ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_2_practical.html)
 
 
 [Module 3 : Prompt Engineering ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_3.html)
