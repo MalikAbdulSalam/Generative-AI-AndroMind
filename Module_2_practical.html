@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AndroMind Institute | Module 2 Python Code Examples</title>
+<style>
+:root{--red:#e53935;--ink:#20242b;--muted:#667085;--bg:#f4f6f9;--card:#fff;--code:#171923}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#171923,#303746);color:white;padding:48px 22px;text-align:center;border-bottom:5px solid var(--red)}
+header .brand{color:#ff7773;font-weight:700;letter-spacing:2px}header h1{margin:10px 0;font-size:clamp(28px,5vw,42px)}header p{margin:6px auto;max-width:760px;color:#e4e7ec}
+nav{position:sticky;top:0;background:#fff;padding:12px 18px;display:flex;gap:10px;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 8px #00000012;z-index:5}
+nav a{color:#303746;text-decoration:none;font-size:13px;font-weight:700;padding:6px 9px;border-radius:6px}nav a:hover{background:#ffebea;color:#c62828}
+main{max-width:1050px;margin:30px auto;padding:0 18px}.intro,.lesson{background:var(--card);border-radius:12px;padding:24px;margin-bottom:22px;box-shadow:0 3px 14px #1822300d}
+h2{font-size:25px;margin:0 0 12px;border-left:5px solid var(--red);padding-left:12px}h3{margin:22px 0 8px;color:#303746}
+p{margin:8px 0}.tag{display:inline-block;background:#ffebea;color:#b42318;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}
+pre{background:var(--code);color:#f2f4f7;padding:18px;border-radius:9px;overflow-x:auto;font-size:13px;line-height:1.55;tab-size:4}
+code{font-family:Consolas,Monaco,monospace}.install{background:#f0f2f5;padding:10px 14px;border-radius:7px;display:block;overflow-x:auto}
+.note{border-left:4px solid #f0a000;background:#fff8e6;padding:12px 15px;margin:14px 0;border-radius:5px}
+.application{background:#eef5ff;padding:12px 15px;border-radius:7px;margin-top:12px}
+footer{text-align:center;padding:30px 18px;color:var(--muted)}ul{padding-left:22px}
+@media(max-width:600px){.intro,.lesson{padding:18px}pre{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ANDROMIND INSTITUTE</div>
+  <h1>Generative Artificial Intelligence</h1>
+  <p><strong>Module 2: Large Language Models (LLMs)</strong></p>
+  <p>Practical Python Code Examples | Beginner to Intermediate</p>
+  <p>Where Ideas Become the Future</p>
+</header>
+<nav>
+<a href="#setup">Setup</a><a href="#tokenization">Tokenization</a><a href="#embeddings">Embeddings</a><a href="#similarity">Similarity</a><a href="#generation">Text Generation</a><a href="#attention">Attention</a><a href="#parameters">Parameters</a><a href="#sampling">Temperature & Top-P</a><a href="#finetuning">Fine-tuning</a><a href="#context">Context Window</a><a href="#hallucination">Hallucinations</a><a href="#rag">RAG</a><a href="#projects">Projects</a>
+</nav>
+<main>
+<section class="intro" id="setup">
+<h2>How to Use These Examples</h2>
+<p>These practicals accompany Module 2. Students should run each example, inspect the output, change the inputs and explain what happens.</p>
+<h3>Install the required libraries</h3>
+<pre><code>pip install torch transformers sentence-transformers scikit-learn datasets accelerate numpy</code></pre>
+<div class="note"><strong>Before you begin:</strong> The first run of a Hugging Face example may download model files from the internet. Some models require significant RAM, storage or processing power. Run one example at a time.</div>
+</section>
+
+<section class="lesson" id="tokenization">
+<h2>1. Tokenization – Convert Text into Tokens</h2>
+<p><strong>Concept:</strong> Tokenization divides text into smaller units called tokens. A token can be a word, part of a word or punctuation.</p>
+<pre><code>from transformers import AutoTokenizer
+
+# Load a pretrained tokenizer
+tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
+
+text = "I love Artificial Intelligence"
+
+# Convert text into tokens
+tokens = tokenizer.tokenize(text)
+
+# Convert tokens into numerical IDs
+token_ids = tokenizer.convert_tokens_to_ids(tokens)
+
+print("Original Text:", text)
+print("Tokens:", tokens)
+print("Token IDs:", token_ids)</code></pre>
+<div class="application"><strong>Industry application:</strong> Counting and inspecting tokens before sending text to an LLM API.</div>
+</section>
+
+<section class="lesson" id="embeddings">
+<h2>2. Embeddings – Convert Text into Numerical Vectors</h2>
+<p><strong>Concept:</strong> Embeddings represent text as numerical vectors that machine-learning systems can process.</p>
+<pre><code>from sentence_transformers import SentenceTransformer
+
+# Load an embedding model
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+sentences = [
+    "I want to learn Python",
+    "How can I study Python programming?",
+    "Today is a beautiful day"
+]
+
+# Generate embeddings
+embeddings = model.encode(sentences)
+
+for sentence, vector in zip(sentences, embeddings):
+    print("\\nSentence:", sentence)
+    print("Vector dimensions:", len(vector))
+    print("First 5 values:", vector[:5])</code></pre>
+<div class="application"><strong>Industry application:</strong> Semantic search, document retrieval and Retrieval-Augmented Generation (RAG).</div>
+</section>
+
+<section class="lesson" id="similarity">
+<h2>3. Semantic Similarity – Compare Sentence Meanings</h2>
+<p><strong>Concept:</strong> Semantic similarity estimates how closely two sentences are related in meaning.</p>
+<pre><code>from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+sentences = [
+    "I want to learn Python",
+    "I want to study Python programming",
+    "I like eating pizza"
+]
+
+vectors = model.encode(sentences)
+similarity = cosine_similarity(vectors)
+
+print("Similarity matrix:")
+print(similarity)
+
+print("\\nSimilarity between sentence 1 and 2:")
+print(similarity[0][1])</code></pre>
+<div class="application"><strong>Industry application:</strong> Search engines that retrieve relevant results based on meaning rather than exact keyword matches.</div>
+</section>
+
+<section class="lesson" id="generation">
+<h2>4. Transformer Models – Generate Text</h2>
+<p><strong>Concept:</strong> Use a pretrained Transformer language model to generate text one token at a time.</p>
+<pre><code>from transformers import pipeline
+
+# Load a small text-generation model
+generator = pipeline(
+    "text-generation",
+    model="openai-community/gpt2"
+)
+
+prompt = "Artificial Intelligence is"
+
+result = generator(
+    prompt,
+    max_new_tokens=50,
+    do_sample=True,
+    temperature=0.7
+)
+
+print(result[0]["generated_text"])</code></pre>
+<div class="note"><strong>Note:</strong> GPT-2 is used here for learning and demonstration. It is not a production-grade conversational assistant.</div>
+<div class="application"><strong>Industry application:</strong> Text generation, writing assistants and basic language-model demonstrations.</div>
+</section>
+
+<section class="lesson" id="attention">
+<h2>5. Attention Mechanism – Query, Key and Value</h2>
+<p><strong>Concept:</strong> Attention calculates how strongly each token should use information from other tokens. This example demonstrates scaled dot-product attention.</p>
+<pre><code>import torch
+import torch.nn.functional as F
+import math
+
+# One query vector
+Q = torch.tensor([[1.0, 0.0, 1.0]])
+
+# Three key vectors
+K = torch.tensor([
+    [1.0, 0.0, 1.0],
+    [0.0, 1.0, 0.0],
+    [1.0, 1.0, 0.0]
+])
+
+# Three value vectors
+V = torch.tensor([
+    [10.0, 20.0],
+    [30.0, 40.0],
+    [50.0, 60.0]
+])
+
+# Calculate scaled attention scores
+scores = torch.matmul(Q, K.T) / math.sqrt(K.shape[-1])
+
+# Convert scores into attention weights
+weights = F.softmax(scores, dim=-1)
+
+# Combine values using the weights
+output = torch.matmul(weights, V)
+
+print("Attention Scores:", scores)
+print("Attention Weights:", weights)
+print("Attention Output:", output)</code></pre>
+<p><strong>Q:</strong> What information is a token looking for? <strong>K:</strong> What information does a token offer for matching? <strong>V:</strong> What information is combined into the output?</p>
+<div class="application"><strong>Industry application:</strong> Understanding context in translation, question answering and conversational AI.</div>
+</section>
+
+<section class="lesson">
+<h2>6. Build a Mini Self-Attention Layer</h2>
+<p><strong>Concept:</strong> This example uses PyTorch linear layers to create Query, Key and Value representations.</p>
+<pre><code>import torch
+import torch.nn as nn
+
+class SelfAttention(nn.Module):
+    def __init__(self, embedding_dim):
+        super().__init__()
+        self.query = nn.Linear(embedding_dim, embedding_dim)
+        self.key = nn.Linear(embedding_dim, embedding_dim)
+        self.value = nn.Linear(embedding_dim, embedding_dim)
+
+    def forward(self, x):
+        Q = self.query(x)
+        K = self.key(x)
+        V = self.value(x)
+
+        scores = torch.matmul(
+            Q, K.transpose(-2, -1)
+        ) / (K.shape[-1] ** 0.5)
+
+        weights = torch.softmax(scores, dim=-1)
+        output = torch.matmul(weights, V)
+        return output
+
+# Batch size 1, three tokens, four features per token
+x = torch.rand(1, 3, 4)
+
+attention = SelfAttention(embedding_dim=4)
+result = attention(x)
+
+print("Input Shape:", x.shape)
+print("Output Shape:", result.shape)
+print(result)</code></pre>
+<div class="note">This is a simplified self-attention layer for learning. A GPT-style decoder also uses causal masking so a token cannot attend to future tokens during next-token prediction.</div>
+<div class="application"><strong>Industry application:</strong> Understanding the internal building blocks of Transformer models.</div>
+</section>
+
+<section class="lesson" id="parameters">
+<h2>7. Model Parameters – Explore Neural Network Parameters</h2>
+<p><strong>Concept:</strong> Parameters are learned numerical values, including weights and biases, inside a neural network.</p>
+<pre><code>import torch.nn as nn
+
+# Create a simple neural network
+model = nn.Sequential(
+    nn.Linear(10, 20),
+    nn.ReLU(),
+    nn.Linear(20, 5)
+)
+
+total_parameters = 0
+
+for name, parameter in model.named_parameters():
+    print("Layer:", name)
+    print("Shape:", parameter.shape)
+    print("Trainable:", parameter.requires_grad)
+    total_parameters += parameter.numel()
+
+print("\\nTotal Parameters:", total_parameters)</code></pre>
+<p><strong>Expected total:</strong> 325 parameters.</p>
+<div class="application"><strong>Industry application:</strong> Comparing model sizes and estimating computational requirements.</div>
+</section>
+
+<section class="lesson" id="sampling">
+<h2>8. Temperature and Top-P – Control Text Generation</h2>
+<p><strong>Concept:</strong> Temperature changes the sharpness of the next-token probability distribution. Top-P sampling limits the candidate pool to tokens whose cumulative probability reaches the chosen threshold.</p>
+<pre><code>from transformers import pipeline
+
+generator = pipeline(
+    "text-generation",
+    model="openai-community/gpt2"
+)
+
+prompt = "The future of Artificial Intelligence is"
+
+# Lower temperature
+low = generator(
+    prompt,
+    max_new_tokens=40,
+    do_sample=True,
+    temperature=0.2,
+    top_p=0.9
+)
+
+# Higher temperature
+high = generator(
+    prompt,
+    max_new_tokens=40,
+    do_sample=True,
+    temperature=1.0,
+    top_p=0.9
+)
+
+print("LOW TEMPERATURE:")
+print(low[0]["generated_text"])
+
+print("\\nHIGH TEMPERATURE:")
+print(high[0]["generated_text"])</code></pre>
+<div class="note"><strong>Class activity:</strong> Run the same prompt with temperatures 0.2, 0.7 and 1.2. Compare how predictable or varied the outputs are. The effect depends on the model.</div>
+<div class="application"><strong>Industry application:</strong> Controlling output diversity in chatbots and content-generation systems.</div>
+</section>
+
+<section class="lesson" id="finetuning">
+<h2>9. Fine-Tuning – Train a Model on a Small Dataset</h2>
+<p><strong>Concept:</strong> Fine-tuning adapts a pretrained model using a task-specific dataset. This example trains a small DistilBERT sentiment classifier.</p>
+<pre><code>from datasets import Dataset
+from transformers import (
+    AutoTokenizer,
+    AutoModelForSequenceClassification,
+    TrainingArguments,
+    Trainer
+)
+
+data = {
+    "text": [
+        "This AI course is excellent",
+        "I love learning Python",
+        "The service is very good",
+        "This product is terrible",
+        "I am unhappy with this service",
+        "The experience was very bad"
+    ],
+    "label": [1, 1, 1, 0, 0, 0]
+}
+
+dataset = Dataset.from_dict(data)
+model_name = "distilbert-base-uncased"
+
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+def tokenize(batch):
+    return tokenizer(
+        batch["text"],
+        padding="max_length",
+        truncation=True,
+        max_length=64
+    )
+
+dataset = dataset.map(tokenize, batched=True)
+
+model = AutoModelForSequenceClassification.from_pretrained(
+    model_name,
+    num_labels=2
+)
+
+args = TrainingArguments(
+    output_dir="./sentiment_model",
+    num_train_epochs=2,
+    per_device_train_batch_size=2,
+    report_to="none"
+)
+
+trainer = Trainer(
+    model=model,
+    args=args,
+    train_dataset=dataset
+)
+
+trainer.train()
+
+trainer.save_model("./my_sentiment_model")
+tokenizer.save_pretrained("./my_sentiment_model")
+
+print("Model training completed!")</code></pre>
+<div class="note"><strong>Important:</strong> This tiny dataset demonstrates the workflow only. It is not large or balanced enough to produce a reliable production classifier. A real project also needs validation data and evaluation metrics.</div>
+<div class="application"><strong>Industry application:</strong> Customer feedback classification, product review analysis and support-ticket categorization.</div>
+</section>
+
+<section class="lesson" id="context">
+<h2>10. Context Window – Count Tokens in a Document</h2>
+<p><strong>Concept:</strong> A context window is the amount of information a model can process in one context. The limit is model-specific and measured in tokens.</p>
+<pre><code>from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained(
+    "openai-community/gpt2"
+)
+
+document = """
+Artificial Intelligence is transforming industries.
+Large Language Models can understand and generate text.
+They are used in chatbots, automation and robotics.
+"""
+
+tokens = tokenizer.encode(document)
+
+print("Document:")
+print(document)
+
+print("\\nTotal Tokens:", len(tokens))
+print("Token IDs:", tokens)</code></pre>
+<div class="note">This code counts tokens using GPT-2's tokenizer. It does not determine the context-window limit of every LLM. Always use the tokenizer and context limit for the particular model being used.</div>
+<div class="application"><strong>Industry application:</strong> Estimating token usage before sending documents to an LLM.</div>
+</section>
+
+<section class="lesson" id="hallucination">
+<h2>11. Hallucination Reduction – Answer from Reference Text</h2>
+<p><strong>Concept:</strong> An LLM may produce incorrect or unsupported information. A question-answering model can be given reference text to help ground its answer.</p>
+<pre><code>from transformers import pipeline
+
+qa = pipeline(
+    "question-answering",
+    model="distilbert/distilbert-base-cased-distilled-squad"
+)
+
+context = """
+AndroMind Institute teaches Artificial Intelligence,
+Computer Vision, Robotics and Drone Technology.
+
+The institute is located in Wah Cantt.
+"""
+
+questions = [
+    "Where is AndroMind Institute located?",
+    "What subjects does AndroMind teach?"
+]
+
+for question in questions:
+    result = qa(
+        question=question,
+        context=context
+    )
+
+    print("\\nQuestion:", question)
+    print("Answer:", result["answer"])
+    print("Confidence:", result["score"])</code></pre>
+<div class="note"><strong>Important:</strong> A confidence score does not guarantee factual correctness. This is an extractive question-answering demonstration, not a complete hallucination detector.</div>
+<div class="application"><strong>Industry application:</strong> Question answering over company documents, university notes and support information.</div>
+</section>
+
+<section class="lesson" id="rag">
+<h2>12. Build a Mini RAG Retrieval System</h2>
+<span class="tag">Important industry project</span>
+<p><strong>Concept:</strong> Retrieval-Augmented Generation (RAG) retrieves relevant documents and supplies them to an LLM as context before the answer is generated. This example implements the retrieval part of RAG.</p>
+<pre><code>from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
+
+# 1. Load an embedding model
+embedding_model = SentenceTransformer(
+    "all-MiniLM-L6-v2"
+)
+
+# 2. Create a small knowledge base
+documents = [
+    "AndroMind teaches Artificial Intelligence.",
+    "Python is used for AI development.",
+    "YOLO is used for real-time object detection.",
+    "Computer Vision helps machines understand images.",
+    "Robotics combines software and hardware."
+]
+
+# 3. Generate document embeddings
+document_vectors = embedding_model.encode(documents)
+
+# 4. Receive a user question
+question = "Which technology detects objects in images?"
+
+# 5. Generate the question embedding
+question_vector = embedding_model.encode([question])
+
+# 6. Calculate similarity scores
+scores = cosine_similarity(
+    question_vector,
+    document_vectors
+)[0]
+
+# 7. Retrieve the most relevant document
+best_index = np.argmax(scores)
+retrieved_document = documents[best_index]
+
+print("User Question:", question)
+print("Retrieved Document:", retrieved_document)
+print("Similarity Score:", scores[best_index])</code></pre>
+<h3>How to complete the RAG system</h3>
+<ol>
+<li>Collect documents such as PDFs, notes or company policies.</li>
+<li>Split long documents into smaller chunks.</li>
+<li>Generate embeddings for each chunk.</li>
+<li>Store the embeddings in a vector database.</li>
+<li>Convert the user's question into an embedding.</li>
+<li>Retrieve the most relevant chunks.</li>
+<li>Send the question and retrieved context to an LLM.</li>
+<li>Generate an answer grounded in the supplied context.</li>
+</ol>
+<div class="note">The Python code above performs document retrieval only. It does not yet call an LLM to generate the final answer.</div>
+<div class="application"><strong>Industry application:</strong> Build an AI assistant that answers questions from PDFs, university notes, company policies and technical documentation.</div>
+</section>
+
+<section class="intro" id="projects">
+<h2>Recommended Practical Projects for Students</h2>
+<h3>Project 1: AI Chatbot</h3>
+<p>Use a pretrained LLM to answer user questions.</p>
+<p><strong>Concepts:</strong> Transformers, tokenization and temperature.</p>
+<h3>Project 2: Semantic Search Engine</h3>
+<p>Search documents based on meaning rather than exact keywords.</p>
+<p><strong>Concepts:</strong> Embeddings, vectors and cosine similarity.</p>
+<h3>Project 3: PDF Question Answering System</h3>
+<p>Upload PDF documents and ask questions about their contents.</p>
+<p><strong>Concepts:</strong> Embeddings, retrieval, LLMs and RAG.</p>
+<h3>Project 4: Customer Feedback Analyzer</h3>
+<p>Classify customer reviews as positive or negative.</p>
+<p><strong>Concepts:</strong> Fine-tuning, model parameters and training.</p>
+<h2>Suggested Teaching Sequence</h2>
+<ol>
+<li>Tokenization and Token IDs</li>
+<li>Embeddings and vectors</li>
+<li>Semantic similarity</li>
+<li>Transformer text generation</li>
+<li>Attention mechanism</li>
+<li>Model parameters and fine-tuning</li>
+<li>Temperature and Top-P</li>
+<li>Hallucinations and RAG</li>
+</ol>
+<div class="note"><strong>Instructor recommendation:</strong> Do not teach these concepts only through slides. Let students run the Python code, change parameters, observe outputs and explain what happens internally. The final classroom project can be a PDF-based AI assistant using RAG.</div>
+</section>
+</main>
+<footer>
+<strong>ANDROMIND INSTITUTE</strong><br>
+Where Ideas Become the Future<br>
+AI | Robotics | Drone Technology | Computer Vision | Automation<br>
+Learn Today. Build Tomorrow.
+</footer>
+</body>
+</html>
