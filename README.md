@@ -10,6 +10,10 @@
 [Module 3 : Prompt Engineering ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_3.html)
 
 
+[Module 3 : Prompt Engineering ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_3_practical.html)
+
+
+
 [Module 4 : AI APIs and Application Development ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_4.html)
 
 
