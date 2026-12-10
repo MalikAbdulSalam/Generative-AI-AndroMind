@@ -380,7 +380,8 @@ print("Token IDs:", tokens)</code></pre>
 
 qa = pipeline(
     "question-answering",
-    model="distilbert/distilbert-base-cased-distilled-squad"
+    model="distilbert/distilbert-base-cased-distilled-squad",
+    framework="pt"
 )
 
 context = """
@@ -392,7 +393,7 @@ The institute is located in Wah Cantt.
 
 questions = [
     "Where is AndroMind Institute located?",
-    "What subjects does AndroMind teach?"
+    "Where is wah cantt"
 ]
 
 for question in questions:
@@ -401,7 +402,7 @@ for question in questions:
         context=context
     )
 
-    print("\\nQuestion:", question)
+    print("\nQuestion:", question)
     print("Answer:", result["answer"])
     print("Confidence:", result["score"])</code></pre>
 <div class="note"><strong>Important:</strong> A confidence score does not guarantee factual correctness. This is an extractive question-answering demonstration, not a complete hallucination detector.</div>
