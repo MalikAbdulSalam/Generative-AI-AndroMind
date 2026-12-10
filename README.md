@@ -10,7 +10,7 @@
 [Module 3 : Prompt Engineering ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_3.html)
 
 
-[Module 3 : Prompt Engineering ](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_3_practical.html)
+[Module 3 : Prompt Engineering Practical](https://malikabdulsalam.github.io/Generative-AI-AndroMind/Module_3_practical.html)
 
 
 
